@@ -1,6 +1,6 @@
 "use client";
 
-import { Phone } from "lucide-react";
+import { Mail } from "lucide-react";
 import Link from "next/link";
 import { buttonVariants } from "@/components/ui/button";
 import { AuthForm } from "@/features/auth/auth-form";
@@ -11,6 +11,7 @@ export default function Login({ registerHref }: { registerHref: string }) {
   const { copy } = useLocale();
   return (
     <AuthForm
+      mode="login"
       title={copy.welcome}
       description={copy.loginDescription}
       submitLabel={copy.login}
@@ -29,13 +30,17 @@ export default function Login({ registerHref }: { registerHref: string }) {
       <div className="space-y-4">
         <FormField
           id="login-identifier"
-          type="tel"
+          type="email"
+          name="email"
           autoComplete="username"
-          icon={Phone}
-          label={copy.phone}
-          placeholder="0771234567"
+          icon={Mail}
+          label={copy.email}
+          placeholder="you@example.com"
         />
         <PasswordField mode="login" />
+        <Link href="/forgot-password" className="text-sm text-primary">
+          {copy.forgot}
+        </Link>
       </div>
     </AuthForm>
   );

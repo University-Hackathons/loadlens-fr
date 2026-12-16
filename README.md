@@ -1,6 +1,6 @@
 # LoadLens frontend
 
-Next.js App Router with strict TypeScript, Tailwind CSS v4, shadcn/ui and pnpm. The landing page, auth forms and role previews run without a backend.
+Next.js App Router with strict TypeScript, Tailwind CSS v4, shadcn/ui and pnpm. Public pages run independently. Accounts and workspaces use Supabase Auth and FastAPI.
 
 ## Local development
 
@@ -27,7 +27,16 @@ Set `NEXT_PUBLIC_API_URL` to the public FastAPI base, including the version pref
 | `/coach`                       | Coach navigation with team and sessions                                                 |
 | `/admin`                       | Admin navigation with users and teams                                                   |
 
-The auth forms display an availability notice on submission. Switching forms preserves a `returnTo` value only for the homepage and configured workspace routes. They do not send credentials or create a session. The role URLs are public previews with no account data. Connect real authentication and backend authorization before displaying protected content.
+## Authentication setup
+
+Use the same Supabase project for Auth and FastAPI's database. Set `SUPABASE_URL` to the project origin and `SUPABASE_PUBLISHABLE_KEY` to its publishable key in `.env.local`. Use HTTPS in production. Keep service-role and database credentials out of the frontend. Enable email confirmation, disable anonymous accounts, and select ES256 or RS256 signing keys. In Supabase Auth, both **Confirm signup** and **Reset password** email templates must display the numeric code, for example `<p>Your LoadLens code is {{ .Token }}</p>`. The forms accept 6–10 digits. The default link-only templates will not work.
+
+Follow the backend repository's `AUTH.md` for the issuer, grants, migration and review commands. Point `NEXT_PUBLIC_API_URL` at that backend before building. Supabase SSR maintains HttpOnly cookies and refreshes sessions through `src/proxy.ts`. Use private, uncached responses for authenticated routes and forward all Set-Cookie headers. No client-side Supabase SDK instance or localStorage token is needed.
+
+- Register at `/register`, enter the email and confirmation code at `/verify` or request another via `/resend`. A verified user without a profile completes `/onboarding`. Only display name, requested account type and language are used as form defaults. User metadata never grants access.
+- Bootstrap uses `POST /api/v1/auth/bootstrap` with display name, language, age band, coaching application and policy v1. Review the localized consent wording with the programme owner before deployment. Under-18 athletes need recorded guardian permission. Adult coach applicants need operator review. Both see `/pending` until approved. Administrator privileges are provisioned separately.
+- `/dashboard` uses `GET /api/v1/auth/me` and follows the server's status and role. Each workspace requests `?workspace=athlete`, `coach` or `admin`. Scope every future data endpoint independently on FastAPI. `/settings` saves name and language with `PATCH /api/v1/users/me`. The header language switcher is a device preference.
+- Use `/forgot-password` and `/reset-password` with the recovery code and a new password. Sign in again after the change. Sign out from the profile menu.
 
 The shared layout in `src/app/(ui)/` provides sidebar state. `src/lib/navigation.ts` defines the role links for the desktop sidebar and mobile tabs. Test at the 768px breakpoint and use the sidebar button or Ctrl/Cmd+B on desktop to collapse the sidebar. The public header switches to a menu below 1024px.
 
@@ -53,3 +62,7 @@ pnpm test:e2e
 ```
 
 Use `pnpm format` to apply Prettier and `pnpm test:watch` during development. Playwright starts its own server on 127.0.0.1 port 3100. Locally it uses dev mode. GitHub Actions runs the browser checks against the production build. On a new Linux machine, add `--with-deps` to the browser installation command if system libraries are missing. To serve the production build manually, run `pnpm start` after `pnpm build`.
+
+### Live authentication tests
+
+Use only an isolated local Supabase Auth instance with FastAPI connected to its database. Use a short JWT lifetime (e.g. 130 seconds), allow email signup and send both code templates to SMTP at 127.0.0.1 port 12525. Ensure test rate limits allow repeated signup and recovery. Start `python3 tests/otp_inbox.py` in a separate terminal, then run `LOADLENS_AUTH_E2E=1 pnpm exec playwright test auth-live.spec.ts --project=chromium --workers=1`. The suite creates disposable @example.test accounts. Destroy the test database afterwards. Normal CI runs public and anonymous route tests without any external credentials.

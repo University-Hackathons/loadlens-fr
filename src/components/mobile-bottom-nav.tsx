@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LogIn } from "lucide-react";
+import { UserRound } from "lucide-react";
 import { navigation, type Role, type NavItem } from "@/lib/navigation";
 import { useLocale } from "@/i18n/locale";
 import { cn } from "@/lib/utils";
@@ -12,7 +12,7 @@ export function MobileBottomNav({ role }: { role: Role }) {
   const pathname = usePathname();
   const tabs: NavItem[] = [
     ...navigation[role],
-    { href: "/login", label: "login", icon: LogIn },
+    { href: "/settings", label: "settings", icon: UserRound },
   ];
   return (
     <nav

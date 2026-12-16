@@ -5,18 +5,16 @@ import { WorkspaceShell } from "@/components/auth/components/authenticated-shell
 import { useLocale } from "@/i18n/locale";
 import { navigation, type Role } from "@/lib/navigation";
 
-// Public preview only. The route selects navigation, never an authenticated identity.
-export function Workspace({ role }: { role: Role }) {
+export function Workspace({ role, name }: { role: Role; name: string }) {
   const { copy } = useLocale();
   const pathname = usePathname();
   const current = navigation[role].find((item) => item.href === pathname);
   if (!current) notFound();
   return (
-    <WorkspaceShell role={role}>
+    <WorkspaceShell name={name} role={role}>
       <h1 className="page-title">
         {copy[role]} · {copy[current.label]}
       </h1>
-      <p className="text-sm text-muted-foreground">{copy.preview}</p>
     </WorkspaceShell>
   );
 }
