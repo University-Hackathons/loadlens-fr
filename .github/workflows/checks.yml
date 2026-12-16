@@ -17,7 +17,11 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+          # Let the pnpm action restore the store once pnpm is on PATH.
+          package-manager-cache: false
       - uses: pnpm/action-setup@v4
+        with:
+          cache: true
       - run: pnpm install --frozen-lockfile
       - run: pnpm format:check
       - run: pnpm lint
