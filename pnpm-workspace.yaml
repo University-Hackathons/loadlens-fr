@@ -1,0 +1,11 @@
+allowBuilds:
+  sharp: false
+  unrs-resolver: false
+
+# Next 16.5 ships ESLint 10 and adapts legacy rules in eslint-config-next.
+# Limit the peer exceptions to the plugin versions tested with this preset.
+peerDependencyRules:
+  allowedVersions:
+    "eslint-plugin-import@2.32.0>eslint": "10.17.0"
+    "eslint-plugin-react@7.37.5>eslint": "10.17.0"
+    "eslint-plugin-jsx-a11y@6.10.2>eslint": "10.17.0"
