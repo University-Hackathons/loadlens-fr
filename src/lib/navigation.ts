@@ -1,0 +1,31 @@
+import {
+  Activity,
+  CalendarDays,
+  HeartPulse,
+  LayoutDashboard,
+  Users,
+  UserRoundCog,
+  type LucideIcon,
+} from "lucide-react";
+import type { Messages } from "@/i18n/en";
+
+export type Role = "athlete" | "coach" | "admin";
+export type NavItem = { label: keyof Messages; href: string; icon: LucideIcon };
+
+export const navigation: Record<Role, NavItem[]> = {
+  athlete: [
+    { label: "dashboard", href: "/athlete", icon: LayoutDashboard },
+    { label: "training", href: "/athlete/training", icon: Activity },
+    { label: "recovery", href: "/athlete/recovery", icon: HeartPulse },
+  ],
+  coach: [
+    { label: "dashboard", href: "/coach", icon: LayoutDashboard },
+    { label: "team", href: "/coach/team", icon: Users },
+    { label: "sessions", href: "/coach/sessions", icon: CalendarDays },
+  ],
+  admin: [
+    { label: "dashboard", href: "/admin", icon: LayoutDashboard },
+    { label: "users", href: "/admin/users", icon: UserRoundCog },
+    { label: "teams", href: "/admin/teams", icon: Users },
+  ],
+};
