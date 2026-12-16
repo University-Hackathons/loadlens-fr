@@ -56,8 +56,8 @@ test("auth pages switch without submitting credentials", async ({ page }) => {
     if (request.method() === "POST") posts.push(request.url());
   });
   await page.getByRole("button", { name: "Register", exact: true }).click();
-  await expect(page.locator("form").getByRole("status")).toContainText(
-    "not available yet",
+  await expect(page.locator("form").getByRole("alert")).toContainText(
+    "required fields",
   );
   await page.getByRole("link", { name: /Already have/ }).click();
   await expect(page).toHaveURL(/\/login$/);
@@ -65,8 +65,8 @@ test("auth pages switch without submitting credentials", async ({ page }) => {
   await page.getByRole("button", { name: "Show password" }).click();
   await expect(password).toHaveAttribute("type", "text");
   await page.getByRole("button", { name: "Sign in", exact: true }).click();
-  await expect(page.locator("form").getByRole("status")).toContainText(
-    "not available yet",
+  await expect(page.locator("form").getByRole("alert")).toContainText(
+    "required fields",
   );
   await expect(page).toHaveURL(/\/login$/);
   expect(posts).toEqual([]);
@@ -89,33 +89,14 @@ for (const [role, section] of [
   ["coach", "team"],
   ["admin", "users"],
 ]) {
-  test(role + " navigation", async ({ page, isMobile }) => {
-    await page.goto("/" + role);
-    const nav = isMobile
-      ? page.getByTestId("mobile-bottom-nav")
-      : page.locator('[data-slot="sidebar"]');
-    await expect(nav).toBeVisible();
-    if (!isMobile) {
-      await page.getByRole("button", { name: "Toggle sidebar" }).click();
-      await expect(nav).toHaveAttribute("data-state", "collapsed");
-      await page.reload();
-      await expect(nav).toHaveAttribute("data-state", "collapsed");
-      await page.getByRole("button", { name: "Toggle sidebar" }).click();
-      await expect(nav).toHaveAttribute("data-state", "expanded");
+  test(role + " requires a session", async ({ page }) => {
+    for (const route of ["/" + role, "/" + role + "/" + section]) {
+      await page.goto(route);
+      await expect(page).toHaveURL(/\/login/);
+      await expect(page.getByTestId("mobile-bottom-nav")).toHaveCount(0);
     }
-    const href = "/" + role + "/" + section;
-    await nav.locator('a[href="' + href + '"]').click();
-    await expect(page).toHaveURL(href);
-    await expect(nav.locator('[aria-current="page"]')).toHaveAttribute(
-      "href",
-      href,
-    );
-    await expect(page.getByRole("heading")).toContainText(
-      new RegExp(role, "i"),
-    );
   });
 }
-
 test("the template auth route handles both modes and keeps only local return paths", async ({
   page,
 }) => {

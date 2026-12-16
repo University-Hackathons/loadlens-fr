@@ -2,21 +2,23 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { LogIn } from "lucide-react";
+import { UserRound } from "lucide-react";
 import { AppSidebar } from "@/components/app-sidebar";
 import { MobileBottomNav } from "@/components/mobile-bottom-nav";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { buttonVariants } from "@/components/ui/button";
+import { SignOut } from "@/features/auth/screens";
 import { SidebarTrigger, SidebarInset } from "@/components/ui/sidebar";
 import { useLocale } from "@/i18n/locale";
 import type { Role } from "@/lib/navigation";
 
 // Presentation only. This component does not grant access to protected data.
 export function WorkspaceShell({
+  name,
   role,
   children,
 }: {
+  name: string;
   role: Role;
   children: ReactNode;
 }) {
@@ -40,16 +42,21 @@ export function WorkspaceShell({
               LoadLens
             </Link>
             <div className="ml-auto flex items-center gap-1 sm:gap-3">
-              <Link
-                href="/login"
-                className={buttonVariants({
-                  size: "sm",
-                  className: "max-md:hidden",
-                })}
-              >
-                <LogIn aria-hidden />
-                {copy.login}
-              </Link>
+              <details className="relative">
+                <summary
+                  aria-label={copy.settings}
+                  className="flex size-10 cursor-pointer items-center justify-center rounded-md hover:bg-accent"
+                >
+                  <UserRound className="size-5" />
+                </summary>
+                <div className="absolute -right-16 z-50 grid w-52 gap-2 rounded-md border bg-popover p-3 text-sm text-popover-foreground shadow-md">
+                  <strong className="truncate">{name}</strong>
+                  <Link href="/settings" className="text-primary">
+                    {copy.settings}
+                  </Link>
+                  <SignOut />
+                </div>
+              </details>
               <LanguageSwitcher />
               <ThemeToggle />
             </div>

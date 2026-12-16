@@ -1,6 +1,6 @@
 "use client";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { LogIn } from "lucide-react";
+import { UserRound } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { navigation, type Role } from "@/lib/navigation";
@@ -79,13 +79,13 @@ export function AppSidebar({ role }: { role: Role }) {
           <SidebarMenuItem>
             <SidebarMenuButton
               size="lg"
-              tooltip={copy.login}
+              tooltip={copy.settings}
               render={
-                <Link href="/login" onClick={() => setOpenMobile(false)} />
+                <Link href="/settings" onClick={() => setOpenMobile(false)} />
               }
             >
-              <LogIn />
-              <span className="font-medium">{copy.signInOrRegister}</span>
+              <UserRound />
+              <span className="font-medium">{copy.settings}</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

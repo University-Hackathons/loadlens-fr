@@ -19,7 +19,9 @@ export default async function RootLayout({
     <html lang={locale} suppressHydrationWarning>
       <body>
         <AppProviders>
-          <LocaleProvider initialLocale={locale}>{children}</LocaleProvider>
+          <LocaleProvider key={locale} initialLocale={locale}>
+            {children}
+          </LocaleProvider>
         </AppProviders>
       </body>
     </html>

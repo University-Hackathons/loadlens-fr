@@ -1,4 +1,6 @@
+import { requireProfile } from "@/features/auth/server";
 import { Workspace } from "@/components/layout/workspace";
-export default function CoachPage() {
-  return <Workspace role="coach" />;
+export default async function CoachPage() {
+  const profile = await requireProfile("coach");
+  return <Workspace name={profile.display_name} role="coach" />;
 }
