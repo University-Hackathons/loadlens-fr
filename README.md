@@ -110,3 +110,11 @@ Use `pnpm format` to apply Prettier and `pnpm test:watch` during development. Pl
 ### Live authentication tests
 
 Use only an isolated local Supabase Auth instance with FastAPI connected to its database. Use a short JWT lifetime (e.g. 130 seconds), allow email signup and send both code templates to SMTP at 127.0.0.1 port 12525. Ensure test rate limits allow repeated signup and recovery. Start `python3 tests/otp_inbox.py` in a separate terminal, then run `LOADLENS_AUTH_E2E=1 pnpm exec playwright test auth-live.spec.ts --project=chromium --workers=1`. The suite creates disposable @example.test accounts. Destroy the test database afterwards. Normal CI runs public and anonymous route tests without any external credentials.
+
+### Coach risk dashboard
+
+Sign in as an approved coach and open `/coach`. Choose a team, scan the priority alerts, or search the roster by name and filter by readiness. Select an athlete to see the available readiness reasons, logging coverage and 14 days of training-load and wellness trends. Confirm an acknowledgement, record an adjustment, then add a dated follow-up. Refresh the page to confirm the records persist. Switch teams and verify the previous team's athlete details are unavailable under the new team's URL.
+
+Apply backend migration `0010_coach_risk`. The dashboard uses the existing `NEXT_PUBLIC_API_URL`, `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` settings. Team and athlete paths are checked by FastAPI. For example, wellness notes are excluded and private observations use the same availability state as missing observations. Team-wide upcoming sessions and heat safety require coach-scoped backend support.
+
+For the live Playwright workflow, seed separate disposable desktop and mobile coaches. Give each coach a Falcons team with one athlete named Asha Player whose team-visible data produces an amber flag, plus an empty Tigers team. Pass fresh encoded Supabase SSR test-session cookie values as `COACH_RISK_SESSION_DESKTOP` and `COACH_RISK_SESSION_MOBILE` to the test process. Run `LOADLENS_COACH_RISK_E2E=1 pnpm exec playwright test coach-risk-live.spec.ts`.
