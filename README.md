@@ -52,6 +52,12 @@ Invitation codes are visible on the page that generated them. Copy the code or l
 
 The live Playwright workflow requires disposable, active coach and athlete accounts. Configure `TEAM_COACH_EMAIL`, `TEAM_COACH_PASSWORD`, `TEAM_ATHLETE_EMAIL` and `TEAM_ATHLETE_PASSWORD` in the test process and run `LOADLENS_TEAM_E2E=1 pnpm exec playwright test teams-live.spec.ts`.
 
+## Athlete training log
+
+Open the athlete dashboard and choose **Log training**. Pick a duration and effort rating, then save. Practice and the current Sri Lanka time are the starting values. Expand the session details to change the date, add notes or link an assigned planned session. Use training history to filter by activity and date, edit a session or confirm deletion.
+
+The API requires migrations `0005_training_logs` and `0006_training_plans`. No additional application environment variables are needed. Use an isolated athlete account to run `LOADLENS_TRAINING_E2E=1 pnpm exec playwright test training-live.spec.ts` with `TRAINING_ATHLETE_EMAIL` and `TRAINING_ATHLETE_PASSWORD` in the test process.
+
 ## Application conventions
 
 - Keep feature modules in `src/features/`, shared hooks in `src/hooks/`, helpers in `src/lib/`, types in `src/types/` and messages in `src/i18n/`.
