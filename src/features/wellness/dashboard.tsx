@@ -82,6 +82,7 @@ export function WellnessDashboard({ athleteId }: { athleteId: string }) {
       setEditingDate(undefined);
       attempt.current = null;
       void cache.invalidateQueries({ queryKey: key });
+      void cache.invalidateQueries({ queryKey: ["load-analytics", athleteId] });
     } catch {
       setError("saveError");
     } finally {

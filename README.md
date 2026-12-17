@@ -66,6 +66,12 @@ Apply backend migration `0007_wellness_logs` before starting the app. The wellne
 
 For browser verification, use two fresh test athletes and set `WELLNESS_EMAIL_DESKTOP`, `WELLNESS_PASSWORD_DESKTOP`, `WELLNESS_EMAIL_MOBILE` and `WELLNESS_PASSWORD_MOBILE` in the test process. Run `LOADLENS_WELLNESS_E2E=1 pnpm exec playwright test wellness-live.spec.ts`.
 
+## Athlete load and recovery analytics
+
+Use **Training load and recovery** on the athlete dashboard to inspect daily charts and the seven-day summary ending on the selected date. The data tables list the backend values and availability states. Dates follow the athlete profile timezone. Confirm rest only for a day with no training. Logging training on that date replaces the rest observation.
+
+Apply backend migration `0008_analytics` before running this feature. The frontend uses the existing API and Supabase configuration. See the backend's `ANALYTICS.md` for the calculation rules and data-quality definitions.
+
 ## Application conventions
 
 - Keep feature modules in `src/features/`, shared hooks in `src/hooks/`, helpers in `src/lib/`, types in `src/types/` and messages in `src/i18n/`.

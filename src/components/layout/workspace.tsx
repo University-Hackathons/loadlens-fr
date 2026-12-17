@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { HeartPulse, Plus } from "lucide-react";
+import { ChartNoAxesCombined, HeartPulse, Plus } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { analyticsCopy } from "@/features/analytics/copy";
 import { wellnessCopy } from "@/features/wellness/copy";
 import { trainingCopy } from "@/features/training-log/copy";
 import { notFound, usePathname } from "next/navigation";
@@ -38,6 +39,16 @@ export function Workspace({ role, name }: { role: Role; name: string }) {
           >
             <HeartPulse />
             {wellnessCopy(locale)("title")}
+          </Link>
+          <Link
+            href="/athlete/analytics"
+            className={buttonVariants({
+              variant: "outline",
+              className: "min-h-12",
+            })}
+          >
+            <ChartNoAxesCombined />
+            {analyticsCopy(locale)("title")}
           </Link>
         </div>
       )}
