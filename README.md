@@ -58,6 +58,14 @@ Open the athlete dashboard and choose **Log training**. Pick a duration and effo
 
 The API requires migrations `0005_training_logs` and `0006_training_plans`. No additional application environment variables are needed. Use an isolated athlete account to run `LOADLENS_TRAINING_E2E=1 pnpm exec playwright test training-live.spec.ts` with `TRAINING_ATHLETE_EMAIL` and `TRAINING_ATHLETE_PASSWORD` in the test process.
 
+## Daily wellness check-in
+
+From the athlete dashboard, open **Daily wellness check-in**, choose five ratings and save. The Recovery tab shows today's status, the option to update it, and 7- and 30-day history and trends. Missing days are shown separately. New and updated check-ins from this screen are private. Notes are optional.
+
+Apply backend migration `0007_wellness_logs` before starting the app. The wellness API uses the existing API and Supabase configuration. Today is based on the athlete's profile timezone, which defaults to Asia/Colombo.
+
+For browser verification, use two fresh test athletes and set `WELLNESS_EMAIL_DESKTOP`, `WELLNESS_PASSWORD_DESKTOP`, `WELLNESS_EMAIL_MOBILE` and `WELLNESS_PASSWORD_MOBILE` in the test process. Run `LOADLENS_WELLNESS_E2E=1 pnpm exec playwright test wellness-live.spec.ts`.
+
 ## Application conventions
 
 - Keep feature modules in `src/features/`, shared hooks in `src/hooks/`, helpers in `src/lib/`, types in `src/types/` and messages in `src/i18n/`.

@@ -1,8 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { Plus } from "lucide-react";
+import { HeartPulse, Plus } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
+import { wellnessCopy } from "@/features/wellness/copy";
 import { trainingCopy } from "@/features/training-log/copy";
 import { notFound, usePathname } from "next/navigation";
 import { WorkspaceShell } from "@/components/auth/components/authenticated-shell";
@@ -20,13 +21,23 @@ export function Workspace({ role, name }: { role: Role; name: string }) {
         {copy[role]} · {copy[current.label]}
       </h1>
       {role === "athlete" && pathname === "/athlete" && (
-        <div>
+        <div className="flex flex-wrap gap-2">
           <Link
             href="/athlete/training#quick-log"
             className={buttonVariants({ className: "min-h-12" })}
           >
             <Plus />
             {trainingCopy(locale).text("quickLog")}
+          </Link>
+          <Link
+            href="/athlete/recovery"
+            className={buttonVariants({
+              variant: "outline",
+              className: "min-h-12",
+            })}
+          >
+            <HeartPulse />
+            {wellnessCopy(locale)("title")}
           </Link>
         </div>
       )}
