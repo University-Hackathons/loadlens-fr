@@ -2,12 +2,12 @@
 
 import { useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { CheckCircle2, CircleDashed } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useLocale } from "@/i18n/locale";
 import { wellnessCopy } from "./copy";
+import { TodayWellnessStatus } from "./status";
 import { CheckInForm } from "./form";
 import { WellnessHistory } from "./history";
 import { getToday, listCheckIns, saveCheckIn } from "./actions";
@@ -84,6 +84,9 @@ export function WellnessDashboard({ athleteId }: { athleteId: string }) {
       void cache.invalidateQueries({ queryKey: key });
       void cache.invalidateQueries({ queryKey: ["load-analytics", athleteId] });
       void cache.invalidateQueries({ queryKey: ["readiness", athleteId] });
+      void cache.invalidateQueries({
+        queryKey: ["athlete-dashboard", athleteId],
+      });
     } catch {
       setError("saveError");
     } finally {
@@ -91,10 +94,6 @@ export function WellnessDashboard({ athleteId }: { athleteId: string }) {
     }
   }
   const formVisible = !record || editingDate === date;
-  const format = new Intl.DateTimeFormat(locale + "-LK", {
-    dateStyle: "full",
-    timeZone: "Asia/Colombo",
-  });
   const loading = (
     <div role="status" aria-label={copy.loading}>
       <Skeleton className="h-36" />
@@ -123,22 +122,7 @@ export function WellnessDashboard({ athleteId }: { athleteId: string }) {
             failed(() => void today.refetch())
           ) : (
             <>
-              <div className="flex flex-wrap items-center justify-between gap-1 text-sm">
-                <time dateTime={date} className="text-muted-foreground">
-                  {format.format(new Date(date + "T00:00:00Z"))}
-                </time>
-                <span
-                  data-testid="wellness-status"
-                  className="flex items-center gap-1 font-medium"
-                >
-                  {record ? (
-                    <CheckCircle2 className="size-4 text-primary" />
-                  ) : (
-                    <CircleDashed className="size-4" />
-                  )}
-                  {text(record ? "complete" : "incomplete")}
-                </span>
-              </div>
+              <TodayWellnessStatus date={date} completed={!!record} />
               {savedDate === date && (
                 <p
                   role="status"
