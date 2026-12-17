@@ -80,7 +80,10 @@ export function AnalyticsDashboard({ athleteId }: { athleteId: string }) {
         return false;
       }
       setNotice(text("restSaved"));
-      await cache.invalidateQueries({ queryKey: root });
+      await Promise.all([
+        cache.invalidateQueries({ queryKey: root }),
+        cache.invalidateQueries({ queryKey: ["readiness", athleteId] }),
+      ]);
       return true;
     } catch {
       setRestError(text("restError"));

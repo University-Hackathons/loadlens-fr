@@ -79,6 +79,7 @@ export function TrainingDashboard({ athleteId }: { athleteId: string }) {
     setPage(0);
     void cache.invalidateQueries({ queryKey: historyKey });
     void cache.invalidateQueries({ queryKey: ["load-analytics", athleteId] });
+    void cache.invalidateQueries({ queryKey: ["readiness", athleteId] });
   }
   function saved(log: TrainingLog) {
     if (selection) setSelection(undefined);

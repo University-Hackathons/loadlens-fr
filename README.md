@@ -72,6 +72,14 @@ Use **Training load and recovery** on the athlete dashboard to inspect daily cha
 
 Apply backend migration `0008_analytics` before running this feature. The frontend uses the existing API and Supabase configuration. See the backend's `ANALYTICS.md` for the calculation rules and data-quality definitions.
 
+## Athlete readiness
+
+The athlete dashboard shows the latest readiness summary. **Readiness history** opens the full assessment, data completeness, metric explanations and reconstructed history. Green means the available rules found no current coaching flags. The screen gives no medical clearance.
+
+Apply backend migration `0009_readiness` before using the feature. The existing API and Supabase settings are enough for the frontend. In production, readiness remains unavailable until the backend ships reviewed rules. Development demonstration rules are labelled and have no established clinical validation.
+
+For coach dashboards and session planning, use `ReadinessBadge`, `ReadinessSummary`, `TriggeredIndicators`, `DataCompleteness` or `ReadinessHistory` from `src/features/readiness/components.tsx`. Convert the authorized response with `presentAssessment`. The team-readiness actions require both athlete and team IDs and rely on FastAPI to enforce ownership and sharing.
+
 ## Application conventions
 
 - Keep feature modules in `src/features/`, shared hooks in `src/hooks/`, helpers in `src/lib/`, types in `src/types/` and messages in `src/i18n/`.
