@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AthleteReadiness } from "@/features/readiness/athlete";
 import { ChartNoAxesCombined, HeartPulse, Plus } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { analyticsCopy } from "@/features/analytics/copy";
@@ -11,7 +12,15 @@ import { WorkspaceShell } from "@/components/auth/components/authenticated-shell
 import { useLocale } from "@/i18n/locale";
 import { navigation, type Role } from "@/lib/navigation";
 
-export function Workspace({ role, name }: { role: Role; name: string }) {
+export function Workspace({
+  role,
+  name,
+  athleteId,
+}: {
+  role: Role;
+  name: string;
+  athleteId?: string;
+}) {
   const { copy, locale } = useLocale();
   const pathname = usePathname();
   const current = navigation[role].find((item) => item.href === pathname);
@@ -51,6 +60,9 @@ export function Workspace({ role, name }: { role: Role; name: string }) {
             {analyticsCopy(locale)("title")}
           </Link>
         </div>
+      )}
+      {role === "athlete" && pathname === "/athlete" && athleteId && (
+        <AthleteReadiness athleteId={athleteId} compact />
       )}
     </WorkspaceShell>
   );

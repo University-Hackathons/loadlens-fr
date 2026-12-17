@@ -6,7 +6,11 @@ export default async function AthletePage() {
   return (
     <>
       <ResumeInvite />
-      <Workspace name={profile.display_name} role="athlete" />
+      <Workspace
+        athleteId={profile.id}
+        name={profile.display_name}
+        role="athlete"
+      />
     </>
   );
 }
