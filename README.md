@@ -42,6 +42,16 @@ The shared layout in `src/app/(ui)/` provides sidebar state. `src/lib/navigation
 
 The template uses Base UI components with shadcn/ui, Lucide icons, Motion, and Tailwind v4 tokens in `src/app/globals.css`. The language selector persists English, Sinhala or Tamil in a cookie. Keep message keys synchronized with `src/i18n/en.ts`. The `@/*` alias resolves to `src/*`.
 
+## Team management
+
+Use `/coach/team` with an approved coach account and `/athlete/teams` with an active athlete account. The backend must have the team migrations applied and `TEAM_FRONTEND_ORIGIN` set to the frontend origin. See the backend repository's `TEAMS.md` for the API and migration instructions.
+
+To verify manually, create a team as a coach, add a venue, then generate an invitation. Open the invitation in a separate browser session as an athlete, confirm the join and check the team and coach details. Refresh the coach roster, then confirm leaving as the athlete or removing the athlete as the coach.
+
+Invitation codes are visible on the page that generated them. Copy the code or link before navigating away, or regenerate the invitation to replace it. Regeneration invalidates prior codes, links and QR codes for the team.
+
+The live Playwright workflow requires disposable, active coach and athlete accounts. Configure `TEAM_COACH_EMAIL`, `TEAM_COACH_PASSWORD`, `TEAM_ATHLETE_EMAIL` and `TEAM_ATHLETE_PASSWORD` in the test process and run `LOADLENS_TEAM_E2E=1 pnpm exec playwright test teams-live.spec.ts`.
+
 ## Application conventions
 
 - Keep feature modules in `src/features/`, shared hooks in `src/hooks/`, helpers in `src/lib/`, types in `src/types/` and messages in `src/i18n/`.
