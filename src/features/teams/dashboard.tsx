@@ -26,14 +26,16 @@ import type { Secret, Team } from "./schema";
 export function TeamsDashboard({
   coach,
   userId,
+  initialTeam,
 }: {
   coach: boolean;
   userId: string;
+  initialTeam?: string;
 }) {
   const { copy, locale } = useLocale();
   const cache = useQueryClient();
   const root = ["teams", userId, coach] as const;
-  const [selected, select] = useState<string | null>(null);
+  const [selected, select] = useState<string | null>(initialTeam ?? null);
   const [edit, setEdit] = useState<EditorState>();
   const [inviting, invite] = useState(false);
   const [codes, setCodes] = useState<Record<string, Secret>>({});
@@ -87,6 +89,8 @@ export function TeamsDashboard({
     );
     close();
     select(next);
+    if (!coach)
+      void cache.invalidateQueries({ queryKey: ["athlete-dashboard", userId] });
     if (edit?.kind === "archiveTeam" || edit?.kind === "leaveTeam") {
       // Access ended. Refresh the list without requesting the former team's details.
       const queryKey = [...root, "list"];

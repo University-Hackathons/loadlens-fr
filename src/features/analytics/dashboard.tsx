@@ -83,6 +83,7 @@ export function AnalyticsDashboard({ athleteId }: { athleteId: string }) {
       await Promise.all([
         cache.invalidateQueries({ queryKey: root }),
         cache.invalidateQueries({ queryKey: ["readiness", athleteId] }),
+        cache.invalidateQueries({ queryKey: ["athlete-dashboard", athleteId] }),
       ]);
       return true;
     } catch {

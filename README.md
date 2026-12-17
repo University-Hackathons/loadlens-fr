@@ -80,6 +80,12 @@ Apply backend migration `0009_readiness` before using the feature. The existing 
 
 For coach dashboards and session planning, use `ReadinessBadge`, `ReadinessSummary`, `TriggeredIndicators`, `DataCompleteness` or `ReadinessHistory` from `src/features/readiness/components.tsx`. Convert the authorized response with `presentAssessment`. The team-readiness actions require both athlete and team IDs and rely on FastAPI to enforce ownership and sharing.
 
+## Athlete dashboard overview
+
+Sign in as an athlete and open `/athlete`. The overview uses `GET /api/v1/dashboard/athlete` for team memberships, readiness, wellness status, weekly load, the last 14 days of trends, recent sessions and upcoming assigned sessions. The daily actions open the existing wellness, training and readiness screens. Choose a team and select **Open team** to open that team's details. Notifications and injury reporting stay hidden until their workflows are available.
+
+No migration or application environment variable is added by the dashboard. The existing schema through migration `0009_readiness` is required. To verify manually, compare a new athlete's empty dashboard with a populated one, then save a wellness check-in and return to confirm the completion status changes.
+
 ## Application conventions
 
 - Keep feature modules in `src/features/`, shared hooks in `src/hooks/`, helpers in `src/lib/`, types in `src/types/` and messages in `src/i18n/`.
