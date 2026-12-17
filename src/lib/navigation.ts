@@ -17,6 +17,7 @@ export const navigation: Record<Role, NavItem[]> = {
     { label: "dashboard", href: "/athlete", icon: LayoutDashboard },
     { label: "training", href: "/athlete/training", icon: Activity },
     { label: "recovery", href: "/athlete/recovery", icon: HeartPulse },
+    { label: "myTeams", href: "/athlete/teams", icon: Users },
   ],
   coach: [
     { label: "dashboard", href: "/coach", icon: LayoutDashboard },
