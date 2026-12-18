@@ -25,6 +25,7 @@ import type { MetricPoint } from "@/features/analytics/model";
 import { ReadinessSummary } from "@/features/readiness/components";
 import { presentAssessment } from "@/features/readiness/adapter";
 import { readinessCopy } from "@/features/readiness/copy";
+import { ReportPainLink } from "@/features/injury/components";
 import { QuickTrainingLink } from "@/features/training-log/quick-link";
 import { trainingCopy } from "@/features/training-log/copy";
 import { TodayWellnessStatus } from "@/features/wellness/status";
@@ -158,6 +159,7 @@ export function AthleteDashboardView({
         </div>
         <div className="flex flex-wrap gap-2">
           <QuickTrainingLink className="w-full sm:w-auto" />
+          <ReportPainLink className="w-full sm:w-auto" />
         </div>
       </header>
       {state.kind === "loading" && (
