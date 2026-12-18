@@ -12,7 +12,11 @@ export default async function HeatAdvisorPage({
   const initialAt =
     z.iso.datetime({ offset: true }).safeParse(at).data ?? nextAssessmentTime();
   return (
-    <WorkspaceShell role="coach" name={profile.display_name}>
+    <WorkspaceShell
+      role="coach"
+      name={profile.display_name}
+      accountId={profile.id}
+    >
       <HeatAdvisor
         coachId={profile.id}
         initialTeam={z.uuid().safeParse(team).data}

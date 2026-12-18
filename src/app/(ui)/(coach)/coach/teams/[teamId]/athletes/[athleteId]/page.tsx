@@ -13,7 +13,7 @@ export default async function CoachAthletePage({
     .safeParse(await params);
   if (!scope.success) notFound();
   return (
-    <WorkspaceShell role="coach" name={coach.display_name}>
+    <WorkspaceShell role="coach" name={coach.display_name} accountId={coach.id}>
       <CoachAthleteReview coachId={coach.id} {...scope.data} />
     </WorkspaceShell>
   );

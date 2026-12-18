@@ -59,8 +59,8 @@ export const dashboardSchema = z.object({
   }),
   logging_completeness: z.object({ training: backendMetric }),
   unread_notification_count: z.object({
-    status: z.literal("unavailable"),
-    value: z.null(),
+    status: z.literal("available"),
+    value: z.number().int().nonnegative(),
   }),
 });
 

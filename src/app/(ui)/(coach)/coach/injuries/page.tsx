@@ -9,7 +9,11 @@ export default async function CoachInjuriesPage({
   const profile = await requireProfile("coach");
   const { team } = await searchParams;
   return (
-    <WorkspaceShell role="coach" name={profile.display_name}>
+    <WorkspaceShell
+      role="coach"
+      name={profile.display_name}
+      accountId={profile.id}
+    >
       <CoachInjuryInbox
         coachId={profile.id}
         initialTeam={z.uuid().safeParse(team).data}

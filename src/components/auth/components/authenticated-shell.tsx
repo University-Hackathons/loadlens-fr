@@ -7,6 +7,7 @@ import { AppSidebar } from "@/components/app-sidebar";
 import { MobileBottomNav } from "@/components/mobile-bottom-nav";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { NotificationBell } from "@/features/notifications/inbox";
 import { SignOut } from "@/features/auth/screens";
 import { SidebarTrigger, SidebarInset } from "@/components/ui/sidebar";
 import { useLocale } from "@/i18n/locale";
@@ -15,10 +16,12 @@ import type { Role } from "@/lib/navigation";
 // Presentation only. This component does not grant access to protected data.
 export function WorkspaceShell({
   name,
+  accountId,
   role,
   children,
 }: {
   name: string;
+  accountId: string;
   role: Role;
   children: ReactNode;
 }) {
@@ -28,7 +31,7 @@ export function WorkspaceShell({
       <AppSidebar role={role} />
       <SidebarInset>
         <header className="flex h-16 shrink-0 items-center gap-2 border-b border-sidebar-border bg-card transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
-          <div className="flex w-full min-w-0 items-center gap-1 px-3 sm:gap-2 sm:px-4 lg:px-6">
+          <div className="flex w-full min-w-0 items-center gap-1 px-2 sm:gap-2 sm:px-4 lg:px-6">
             <SidebarTrigger className="-ml-1 max-md:hidden" />
             <Link
               href="/"
@@ -39,9 +42,10 @@ export function WorkspaceShell({
               <span className="flex size-7 items-center justify-center rounded-lg bg-primary text-[11px] text-primary-foreground">
                 LL
               </span>
-              LoadLens
+              <span className="max-[350px]:hidden">LoadLens</span>
             </Link>
             <div className="ml-auto flex items-center gap-1 sm:gap-3">
+              <NotificationBell accountId={accountId} role={role} />
               <details className="relative">
                 <summary
                   aria-label={copy.settings}
@@ -57,7 +61,7 @@ export function WorkspaceShell({
                   <SignOut />
                 </div>
               </details>
-              <LanguageSwitcher />
+              <LanguageSwitcher className="w-20 sm:w-28" />
               <ThemeToggle />
             </div>
           </div>

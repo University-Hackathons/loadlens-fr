@@ -8,7 +8,11 @@ export default async function CoachPage({ searchParams }: PageProps<"/coach">) {
   const profile = await requireProfile("coach");
   const { team } = await searchParams;
   return (
-    <WorkspaceShell role="coach" name={profile.display_name}>
+    <WorkspaceShell
+      role="coach"
+      name={profile.display_name}
+      accountId={profile.id}
+    >
       <CoachRiskDashboard
         coachId={profile.id}
         heatAt={nextAssessmentTime()}

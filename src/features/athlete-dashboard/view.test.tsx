@@ -139,7 +139,7 @@ it("preserves aggregate API metric states and teams without deriving statistics"
       },
     ],
     logging_completeness: { training: { status: "ok", value: 0 } },
-    unread_notification_count: { status: "unavailable", value: null },
+    unread_notification_count: { status: "available", value: 0 },
   });
   const model = readDashboard(contract);
   expect(model.wellnessCompleted).toBeNull();

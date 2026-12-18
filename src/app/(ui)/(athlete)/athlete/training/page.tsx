@@ -5,7 +5,11 @@ import { TrainingDashboard } from "@/features/training-log/dashboard";
 export default async function TrainingPage() {
   const profile = await requireProfile("athlete");
   return (
-    <WorkspaceShell role="athlete" name={profile.display_name}>
+    <WorkspaceShell
+      role="athlete"
+      name={profile.display_name}
+      accountId={profile.id}
+    >
       <TrainingDashboard athleteId={profile.id} />
     </WorkspaceShell>
   );

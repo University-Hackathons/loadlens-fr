@@ -7,7 +7,11 @@ export default async function TeamPage({
 }: PageProps<"/athlete/teams">) {
   const profile = await requireProfile("athlete");
   return (
-    <WorkspaceShell role="athlete" name={profile.display_name}>
+    <WorkspaceShell
+      role="athlete"
+      name={profile.display_name}
+      accountId={profile.id}
+    >
       <TeamsDashboard
         userId={profile.id}
         coach={false}

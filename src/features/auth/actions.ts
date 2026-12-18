@@ -2,7 +2,8 @@
 
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { ApiError } from "@/services/api";
+import { z } from "zod";
+import { ApiError, apiRequest } from "@/services/api";
 import { safeAuthReturnTo } from "@/components/auth/return-to";
 import { forms, destination, type Mode, type Profile } from "./schema";
 import { supabase, profileRequest, handleFailure } from "./server";
@@ -26,6 +27,18 @@ async function rememberLanguage(language: Profile["language"]) {
 export async function logout() {
   const client = await supabase(true);
   if (client) {
+    const {
+      data: { session },
+    } = await client.auth.getSession();
+    if (session) {
+      await apiRequest("push-subscriptions/session", z.void(), {
+        method: "DELETE",
+        headers: { Authorization: "Bearer " + session.access_token },
+        redirect: "error",
+        cache: "no-store",
+        signal: AbortSignal.timeout(2000),
+      }).catch(() => undefined);
+    }
     const { error } = await client.auth.signOut({ scope: "local" });
     if (error) redirect("/auth-error");
   }
