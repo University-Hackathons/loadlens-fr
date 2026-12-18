@@ -76,6 +76,7 @@ export const en = {
   recovery: "Recovery",
   team: "Team",
   heat: "Heat",
+  painReports: "Reports",
   sessions: "Sessions",
   users: "Users",
   manageTeam: "Team management",

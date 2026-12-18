@@ -76,6 +76,7 @@ export const ta: Messages = {
   recovery: "மீட்பு",
   team: "அணி",
   heat: "வெப்பம்",
+  painReports: "பதிவுகள்",
   sessions: "அமர்வுகள்",
   users: "பயனர்கள்",
   manageTeam: "அணி நிர்வாகம்",

@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useLocale } from "@/i18n/locale";
 import { ReadinessBadge, RuleNotice } from "@/features/readiness/components";
+import { InjuryInboxLink } from "@/features/injury/components";
 import { HeatOverview } from "@/features/heat/overview";
 import { listTeams } from "@/features/teams/actions";
 import { getCoachDashboard } from "./actions";
@@ -170,6 +171,7 @@ export function CoachRiskDashboard({
               </Card>
             ))}
           </div>
+          <InjuryInboxLink teamId={team.id} />
           <PriorityAlerts
             teamId={team.id}
             alerts={data.alerts}

@@ -2,6 +2,7 @@ import {
   Activity,
   CalendarDays,
   HeartPulse,
+  ClipboardList,
   LayoutDashboard,
   Users,
   ThermometerSun,
@@ -18,6 +19,7 @@ export const navigation: Record<Role, NavItem[]> = {
     { label: "dashboard", href: "/athlete", icon: LayoutDashboard },
     { label: "training", href: "/athlete/training", icon: Activity },
     { label: "recovery", href: "/athlete/recovery", icon: HeartPulse },
+    { label: "painReports", href: "/athlete/pain", icon: ClipboardList },
     { label: "myTeams", href: "/athlete/teams", icon: Users },
   ],
   coach: [
@@ -25,6 +27,7 @@ export const navigation: Record<Role, NavItem[]> = {
     { label: "team", href: "/coach/team", icon: Users },
     { label: "sessions", href: "/coach/sessions", icon: CalendarDays },
     { label: "heat", href: "/coach/heat", icon: ThermometerSun },
+    { label: "painReports", href: "/coach/injuries", icon: ClipboardList },
   ],
   admin: [
     { label: "dashboard", href: "/admin", icon: LayoutDashboard },
