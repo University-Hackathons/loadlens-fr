@@ -1,0 +1,152 @@
+import type { Locale } from "@/i18n/locale";
+
+const messages = {
+  title: ["Session planner", "සැසි සැලසුම්කරු", "அமர்வு திட்டமிடல்"],
+  week: ["Week", "සතිය", "வாரம்"],
+  month: ["Month", "මාසය", "மாதம்"],
+  today: ["Today", "අද", "இன்று"],
+  previous: ["Previous", "පෙර", "முந்தைய"],
+  next: ["Next", "ඊළඟ", "அடுத்த"],
+  create: ["Create session", "සැසියක් සාදන්න", "அமர்வை உருவாக்கு"],
+  edit: ["Edit session", "සැසිය සංස්කරණය කරන්න", "அமர்வைத் திருத்து"],
+  sessionTitle: ["Session title", "සැසියේ නම", "அமர்வு தலைப்பு"],
+  venue: ["Training venue", "පුහුණු ස්ථානය", "பயிற்சி இடம்"],
+  date: ["Session date", "සැසියේ දිනය", "அமர்வு தேதி"],
+  time: ["Start time", "ආරම්භක වේලාව", "தொடக்க நேரம்"],
+  duration: ["Duration (min)", "කාලය (මිනිත්තු)", "கால அளவு (நிமி)"],
+  effort: [
+    "Expected RPE (0–10)",
+    "අපේක්ෂිත RPE (0–10)",
+    "எதிர்பார்க்கப்படும் RPE (0–10)",
+  ],
+  athletes: ["Athlete selection", "ක්‍රීඩකයන් තේරීම", "வீரர் தேர்வு"],
+  selectAll: ["Select all", "සියල්ල තෝරන්න", "அனைத்தையும் தேர்ந்தெடு"],
+  clear: ["Clear selection", "තේරීම ඉවත් කරන්න", "தேர்வை நீக்கு"],
+  adjustment: ["Individual adjustments", "පුද්ගල වෙනස්කම්", "தனிப்பட்ட மாற்றங்கள்"],
+  inherit: [
+    "Use session defaults",
+    "සැසියේ පෙරනිමිය භාවිත කරන්න",
+    "அமர்வு இயல்புநிலையைப் பயன்படுத்து",
+  ],
+  estimated: [
+    "Estimated session load",
+    "ඇස්තමේන්තුගත සැසි බර",
+    "மதிப்பிடப்பட்ட அமர்வு சுமை",
+  ],
+  preview: [
+    "Update what-if preview",
+    "ප්‍රක්ෂේපණය යාවත්කාලීන කරන්න",
+    "எதிர்பார்ப்பு முன்னோட்டத்தைப் புதுப்பி",
+  ],
+  previewTitle: ["Workload preview", "පුහුණු බර පෙරදසුන", "பயிற்சிச் சுமை முன்னோட்டம்"],
+  previewHelp: [
+    "Projected values are estimates based on the proposed session and available team data. Actual outcomes may differ.",
+    "ප්‍රක්ෂේපිත අග යෝජිත සැසිය හා කණ්ඩායම් දත්ත මත ඇස්තමේන්තු වේ. සැබෑ ප්‍රතිඵල වෙනස් විය හැක.",
+    "கணிப்புகள் முன்மொழியப்பட்ட அமர்வு மற்றும் கிடைக்கும் அணி தரவுகளை அடிப்படையாகக் கொண்டவை. உண்மையான முடிவுகள் மாறலாம்.",
+  ],
+  changed: [
+    "Session details changed. Update the preview to compare the new values.",
+    "සැසි විස්තර වෙනස් විය. නව අග සසඳීමට පෙරදසුන යාවත්කාලීන කරන්න.",
+    "அமர்வு விவரங்கள் மாறின. புதிய மதிப்புகளை ஒப்பிட முன்னோட்டத்தைப் புதுப்பி.",
+  ],
+  current: ["Current", "වත්මන්", "தற்போதைய"],
+  projected: ["Projected estimate", "ප්‍රක්ෂේපිත ඇස්තමේන්තුව", "மதிப்பிடப்பட்ட கணிப்பு"],
+  readiness: ["Current readiness", "වත්මන් සූදානම", "தற்போதைய தயார்நிலை"],
+  weekly: ["7-day load", "දින 7 බර", "7 நாள் சுமை"],
+  daily: ["Daily load", "දෛනික බර", "தினசரி சுமை"],
+  acute: ["Acute EWMA", "කෙටි කාලීන EWMA", "குறுகியகால EWMA"],
+  chronic: ["Chronic EWMA", "දිගු කාලීන EWMA", "நீண்டகால EWMA"],
+  acwr: ["ACWR", "ACWR", "ACWR"],
+  missing: ["Unavailable", "ලබාගත නොහැක", "கிடைக்கவில்லை"],
+  insufficient: [
+    "Insufficient history",
+    "ප්‍රමාණවත් ඉතිහාසයක් නැත",
+    "போதிய வரலாறு இல்லை",
+  ],
+  draft: ["Draft", "කෙටුම්පත", "வரைவு"],
+  scheduled: ["Scheduled", "සැලසුම් කර ඇත", "திட்டமிடப்பட்டது"],
+  completed: ["Completed", "සම්පූර්ණයි", "நிறைவடைந்தது"],
+  cancelled: ["Cancelled", "අවලංගු කරන ලදී", "ரத்து செய்யப்பட்டது"],
+  saveDraft: ["Save draft", "කෙටුම්පත සුරකින්න", "வரைவைச் சேமி"],
+  schedule: ["Schedule session", "සැසිය සැලසුම් කරන්න", "அமர்வைத் திட்டமிடு"],
+  cancelSession: ["Cancel session", "සැසිය අවලංගු කරන්න", "அமர்வை ரத்து செய்"],
+  confirmCancel: [
+    "Cancel this planned session? Athletes will no longer see it as an upcoming session.",
+    "මෙම සැසිය අවලංගු කරන්නද? ක්‍රීඩකයන්ට ඉදිරි සැසියක් ලෙස එය නොපෙනේ.",
+    "இந்த அமர்வை ரத்து செய்யவா? இனி இது வீரர்களுக்கு வரவிருக்கும் அமர்வாகக் காட்டப்படாது.",
+  ],
+  saved: ["Session saved.", "සැසිය සුරකින ලදී.", "அமர்வு சேமிக்கப்பட்டது."],
+  empty: [
+    "No sessions on this date.",
+    "මෙම දිනයේ සැසි නැත.",
+    "இந்தத் தேதியில் அமர்வுகள் இல்லை.",
+  ],
+  noTeams: [
+    "Create a team before planning a session.",
+    "සැසියක් සැලසුම් කිරීමට කණ්ඩායමක් සාදන්න.",
+    "அமர்வைத் திட்டமிட ஓர் அணியை உருவாக்கு.",
+  ],
+  noVenues: [
+    "Add a venue to your team first.",
+    "පළමුව කණ්ඩායමට ස්ථානයක් එක් කරන්න.",
+    "முதலில் அணிக்கு ஓர் இடத்தைச் சேர்.",
+  ],
+  noAthletes: [
+    "No active athletes available.",
+    "ක්‍රියාකාරී ක්‍රීඩකයන් නොමැත.",
+    "செயலில் உள்ள வீரர்கள் இல்லை.",
+  ],
+  invalid: [
+    "Check the session details and athlete adjustments.",
+    "සැසි විස්තර සහ ක්‍රීඩක වෙනස්කම් පරීක්ෂා කරන්න.",
+    "அமர்வு விவரங்கள் மற்றும் வீரர் மாற்றங்களைச் சரிபார்.",
+  ],
+  error: [
+    "Couldn’t load or save the session. Try again.",
+    "සැසිය පූරණය හෝ සුරැකීම කළ නොහැක. නැවත උත්සාහ කරන්න.",
+    "அமர்வை ஏற்ற அல்லது சேமிக்க முடியவில்லை. மீண்டும் முயல்.",
+  ],
+  stale: [
+    "The session or team changed. Reopen it and check the latest details.",
+    "සැසිය හෝ කණ්ඩායම වෙනස් විය. නැවත විවෘත කර නව විස්තර බලන්න.",
+    "அமர்வு அல்லது அணி மாறியுள்ளது. மீண்டும் திறந்து புதிய விவரங்களைச் சரிபார்.",
+  ],
+  heat: [
+    "Heat safety for this start time",
+    "මෙම ආරම්භක වේලාවේ උෂ්ණ ආරක්ෂාව",
+    "இந்தத் தொடக்க நேரத்திற்கான வெப்பப் பாதுகாப்பு",
+  ],
+  heatHelp: [
+    "Check the venue forecast and official restrictions before activity.",
+    "ක්‍රියාකාරකමට පෙර ස්ථාන අනාවැකිය සහ නිල සීමා පරීක්ෂා කරන්න.",
+    "செயல்பாட்டுக்கு முன் இடத்தின் முன்னறிவிப்பு மற்றும் அதிகாரப்பூர்வ கட்டுப்பாடுகளைச் சரிபார்.",
+  ],
+  openHeat: [
+    "Open heat advisor",
+    "උෂ්ණත්ව උපදේශක විවෘත කරන්න",
+    "வெப்ப ஆலோசகரைத் திற",
+  ],
+  search: ["Find athletes", "ක්‍රීඩකයන් සොයන්න", "வீரர்களைத் தேடு"],
+  activity: ["Activity", "ක්‍රියාකාරකම", "செயல்பாடு"],
+  calendarZone: [
+    "Dates and times are local to each venue.",
+    "දින සහ වේලාවන් එක් එක් ස්ථානයට අනුවයි.",
+    "தேதிகளும் நேரங்களும் அந்தந்த இடத்தின் உள்ளூர் நேரப்படி.",
+  ],
+  metric: ["Metric", "මිනුම", "அளவீடு"],
+  otherScheduled: [
+    "Other scheduled load",
+    "වෙනත් සැලසුම් කළ බර",
+    "மற்ற திட்டமிட்ட சுமை",
+  ],
+  restConflict: [
+    "The proposal overlaps a recorded rest day.",
+    "යෝජනාව සටහන් කළ විවේක දිනයකට යෙදේ.",
+    "முன்மொழிவு பதிவு செய்யப்பட்ட ஓய்வு நாளுடன் ஒத்துப்போகிறது.",
+  ],
+  legacy: ["Previous assignment", "පෙර පැවරුම", "முந்தைய ஒதுக்கீடு"],
+} as const;
+export function plannerCopy(locale: Locale) {
+  const index = locale === "en" ? 0 : locale === "si" ? 1 : 2;
+  return (key: keyof typeof messages) => messages[key][index];
+}

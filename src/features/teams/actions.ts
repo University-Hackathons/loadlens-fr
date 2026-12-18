@@ -49,12 +49,16 @@ export async function listVenues(teamId: string) {
   return request("/" + z.uuid().parse(teamId) + "/venues", venue.array());
 }
 
+export async function listMembers(teamId: string) {
+  return request("/" + z.uuid().parse(teamId) + "/members", member.array());
+}
+
 export async function loadTeam(teamId: string, coach: boolean) {
   const path = "/" + z.uuid().parse(teamId);
   const [info, venues, members, invitations] = await Promise.all([
     request(path, teamDetail),
     listVenues(teamId),
-    coach ? request(path + "/members", member.array()) : [],
+    coach ? listMembers(teamId) : [],
     coach ? request(path + "/invitations", invitation.array()) : [],
   ]);
   return { info, venues, members, invitations };

@@ -128,3 +128,13 @@ Apply backend migration `0011_heat`. The advisor uses the existing frontend API 
 Forecast data and the estimated shade heat index are distinct from measured on-site conditions. The API currently has no on-site measurement feed. Missing, stale and unapproved forecast advice appears as UNKNOWN. An official closure can still return STOP.
 
 To verify manually, add a venue to an owned team, select a future start, and open an alternative time. Check that the reported time uses the venue's timezone and that an unavailable forecast never shows GO. For the live browser suite, seed a coach for each project with the `A Review Field`, `B Stale Field` and `C Unavailable Field` venue fixtures. Set `HEAT_SESSION_DESKTOP` and `HEAT_SESSION_MOBILE` to disposable encoded Supabase SSR session cookies and `HEAT_FIXTURE_DATE` to the venue-local date with GO at 09:30, CAUTION at 10:30, STOP at 11:30 and incomplete forecast inputs at 12:30. Seed a stale and an unavailable current forecast for the other two venues. Run `LOADLENS_HEAT_E2E=1 pnpm exec playwright test heat-live.spec.ts`.
+
+### Coach session planner
+
+Open **Sessions** in an approved coach's sidebar and select an owned team. Switch between week and month calendars, create a session, select a venue and the venue's local date and time, then choose athletes. Individual duration and expected RPE overrides use the session defaults when left blank. Select **Update what-if preview** after changes to compare actual team-visible workload with backend estimates for the proposed session. Review the venue heat forecast separately. Save a draft, publish it by scheduling, reopen to edit, or confirm cancellation.
+
+The planner uses the `/api/v1/planned-sessions` calendar, create, edit, cancellation and preview endpoints. Apply migration `0012_planner` and keep the existing frontend API and Supabase settings. See backend `PLANNER.md` for projection details and authorization.
+
+Assigned athletes see published upcoming sessions and effective duration/RPE estimates on their dashboard. They can select a planned session in the training log form and enter the actual duration, effort and date. Linking a team plan shares only the session metrics with that team. Athlete notes stay private. Cancelled and draft plans are excluded from upcoming assignments.
+
+For browser verification, use disposable desktop/mobile coach and athlete accounts in a team named Falcons, with a venue and an active athlete named Asha Player. Configure `PLANNER_DESKTOP_COACH`, `PLANNER_DESKTOP_ATHLETE`, `PLANNER_MOBILE_COACH`, and `PLANNER_MOBILE_ATHLETE` as encoded Supabase SSR cookies, with `PLANNER_FIXTURE_DATE` as a future venue-local date. Run `LOADLENS_PLANNER_E2E=1 pnpm exec playwright test planner-live.spec.ts`.

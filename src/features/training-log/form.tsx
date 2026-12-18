@@ -45,7 +45,11 @@ export function SessionForm({
     "trainingInvalid" | "trainingMissing" | "trainingError"
   >();
   const pending = useRef(false);
-  const ticket = useRef<{ id: string; values: FormValues } | null>(null);
+  const ticket = useRef<{
+    id: string;
+    values: FormValues;
+    teamId: string | null;
+  } | null>(null);
   const form = useForm<FormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -64,6 +68,11 @@ export function SessionForm({
     control: form.control,
   });
   const rpe = useWatch({ name: "rpe", control: form.control });
+  const planId = useWatch({
+    name: "planned_session_id",
+    control: form.control,
+  });
+  const selectedPlan = plans.find((plan) => plan.id === planId);
   const validLoad =
     Number.isInteger(duration) &&
     duration >= 1 &&
@@ -75,10 +84,19 @@ export function SessionForm({
   const mutation = useMutation({ mutationFn: saveLogFields, retry: false });
   async function saveLogFields(values: FormValues) {
     let target: Parameters<typeof saveLog>[1];
+    let teamId =
+      (values.planned_session_id
+        ? (plans.find((plan) => plan.id === values.planned_session_id)
+            ?.team_id ??
+          (values.planned_session_id === existing?.planned_session_id
+            ? existing.team_id
+            : null))
+        : existing?.team_id) ?? null;
     if (existing) {
       target = { id: existing.id };
     } else {
-      ticket.current ??= { id: crypto.randomUUID(), values };
+      ticket.current ??= { id: crypto.randomUUID(), values, teamId };
+      teamId = ticket.current.teamId;
       values = ticket.current.values;
       target = { idempotency_id: ticket.current.id };
     }
@@ -93,6 +111,7 @@ export function SessionForm({
         session_at: timestamp,
         notes: values.notes || null,
         planned_session_id: values.planned_session_id || null,
+        team_id: teamId,
       },
       target,
     );
@@ -253,6 +272,20 @@ export function SessionForm({
                   </option>
                 ))}
               </select>
+              {selectedPlan?.duration_minutes != null &&
+                selectedPlan.expected_rpe != null && (
+                  <p className="text-xs text-muted-foreground">
+                    {text("prescribed")} · {selectedPlan.duration_minutes} min ·
+                    RPE {selectedPlan.expected_rpe}
+                  </p>
+                )}
+              {(selectedPlan?.team_id ||
+                (existing?.team_id &&
+                  (!planId || planId === existing.planned_session_id))) && (
+                <p className="text-sm text-muted-foreground">
+                  {text("sharedPlan")}
+                </p>
+              )}
               {planError && (
                 <p className="text-muted-foreground">
                   {text("planUnavailable")}
