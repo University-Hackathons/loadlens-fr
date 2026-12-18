@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useLocale } from "@/i18n/locale";
 import { ReadinessBadge, RuleNotice } from "@/features/readiness/components";
+import { HeatOverview } from "@/features/heat/overview";
 import { listTeams } from "@/features/teams/actions";
 import { getCoachDashboard } from "./actions";
 import { readRoster } from "./schema";
@@ -20,9 +21,11 @@ import { CoverageDetails, PriorityAlerts, RiskRoster } from "./roster";
 export function CoachRiskDashboard({
   coachId,
   initialTeam,
+  heatAt,
 }: {
   coachId: string;
   initialTeam?: string;
+  heatAt: string;
 }) {
   const { locale, copy } = useLocale();
   const text = coachCopy(locale);
@@ -172,6 +175,12 @@ export function CoachRiskDashboard({
             alerts={data.alerts}
             pending={data.unacknowledgedFlags}
             total={data.counts.red + data.counts.amber}
+          />
+          <HeatOverview
+            key={team.id}
+            coachId={coachId}
+            teamId={team.id}
+            initialAt={heatAt}
           />
           <RiskRoster
             key={team.id}

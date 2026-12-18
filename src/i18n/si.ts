@@ -73,6 +73,7 @@ export const si: Messages = {
   training: "පුහුණුව",
   recovery: "ප්‍රකෘතිය",
   team: "කණ්ඩායම",
+  heat: "උෂ්ණත්වය",
   sessions: "සැසි",
   users: "පරිශීලකයින්",
   manageTeam: "කණ්ඩායම් කළමනාකරණය",
