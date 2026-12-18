@@ -4,6 +4,7 @@ import {
   HeartPulse,
   LayoutDashboard,
   Users,
+  ThermometerSun,
   UserRoundCog,
   type LucideIcon,
 } from "lucide-react";
@@ -23,6 +24,7 @@ export const navigation: Record<Role, NavItem[]> = {
     { label: "dashboard", href: "/coach", icon: LayoutDashboard },
     { label: "team", href: "/coach/team", icon: Users },
     { label: "sessions", href: "/coach/sessions", icon: CalendarDays },
+    { label: "heat", href: "/coach/heat", icon: ThermometerSun },
   ],
   admin: [
     { label: "dashboard", href: "/admin", icon: LayoutDashboard },
