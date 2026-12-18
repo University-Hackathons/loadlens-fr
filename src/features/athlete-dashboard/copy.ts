@@ -30,6 +30,11 @@ const messages = {
     "පුහුණු ඉතිහාසය බලන්න",
     "பயிற்சி வரலாற்றைப் பார்",
   ],
+  plannedEstimate: [
+    "Planned estimate",
+    "සැලසුම් කළ ඇස්තමේන්තුව",
+    "திட்டமிட்ட மதிப்பீடு",
+  ],
   upcoming: ["Upcoming training", "ඉදිරි පුහුණුව", "வரவிருக்கும் பயிற்சி"],
   noUpcoming: [
     "No upcoming sessions are assigned.",

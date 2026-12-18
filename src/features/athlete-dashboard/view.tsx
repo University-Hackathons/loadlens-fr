@@ -366,6 +366,14 @@ export function AthleteDashboardView({
                           >
                             {dateTime.format(new Date(plan.session_at))}
                           </time>
+                          {plan.duration_minutes != null &&
+                            plan.expected_rpe != null && (
+                              <p className="text-xs text-muted-foreground">
+                                {text("plannedEstimate")} ·{" "}
+                                {number.format(plan.duration_minutes)}{" "}
+                                {text("minutes")} · RPE {plan.expected_rpe}
+                              </p>
+                            )}
                         </li>
                       ))}
                     </ul>

@@ -8,8 +8,9 @@ export default async function HeatAdvisorPage({
   searchParams,
 }: PageProps<"/coach/heat">) {
   const profile = await requireProfile("coach");
-  const { team, venue } = await searchParams;
-  const initialAt = nextAssessmentTime();
+  const { team, venue, at } = await searchParams;
+  const initialAt =
+    z.iso.datetime({ offset: true }).safeParse(at).data ?? nextAssessmentTime();
   return (
     <WorkspaceShell role="coach" name={profile.display_name}>
       <HeatAdvisor

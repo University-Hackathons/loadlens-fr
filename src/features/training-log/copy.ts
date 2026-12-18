@@ -28,6 +28,12 @@ const translations = {
     "සැලසුම් කළ සැසි ලබාගත නොහැකි විය.",
     "திட்டமிட்ட அமர்வுகளை ஏற்ற முடியவில்லை.",
   ],
+  sharedPlan: [
+    "Linking a team session shares the session metrics with that team. Your notes stay private.",
+    "කණ්ඩායම් සැසියක් සම්බන්ධ කළ විට සැසි මිනුම් කණ්ඩායම සමඟ බෙදා ගනී. ඔබගේ සටහන් පෞද්ගලිකයි.",
+    "அணி அமர்வை இணைத்தால் அமர்வு அளவுகள் அணியுடன் பகிரப்படும். உங்கள் குறிப்புகள் தனிப்பட்டவை.",
+  ],
+  prescribed: ["Planned estimate", "සැලසුම් කළ ඇස්තමේන්තුව", "திட்டமிட்ட மதிப்பீடு"],
   linkedPlan: [
     "Current linked session",
     "දැනට සම්බන්ධ සැසිය",

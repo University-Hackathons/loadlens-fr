@@ -18,6 +18,7 @@ export const sessionFields = z.object({
   session_at: instant,
   notes: z.string().trim().max(1000).nullable(),
   planned_session_id: z.uuid().nullable(),
+  team_id: z.uuid().nullable().optional(),
 });
 export const trainingLog = sessionFields.extend({
   id: z.uuid(),
@@ -27,6 +28,9 @@ export const plan = z.object({
   id: z.uuid(),
   title: z.string(),
   session_at: instant,
+  team_id: z.uuid().nullable().optional(),
+  duration_minutes: sessionFields.shape.duration_minutes.nullable().optional(),
+  expected_rpe: sessionFields.shape.rpe.nullable().optional(),
 });
 export type TrainingLog = z.infer<typeof trainingLog>;
 export type Plan = z.infer<typeof plan>;
