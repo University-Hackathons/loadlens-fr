@@ -11,7 +11,11 @@ export default async function SessionsPage({
   const profile = await requireProfile("coach");
   const { team } = await searchParams;
   return (
-    <WorkspaceShell role="coach" name={profile.display_name}>
+    <WorkspaceShell
+      role="coach"
+      name={profile.display_name}
+      accountId={profile.id}
+    >
       <SessionPlanner
         coachId={profile.id}
         today={sessionTime(calendarZone).date}

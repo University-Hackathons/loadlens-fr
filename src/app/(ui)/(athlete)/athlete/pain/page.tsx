@@ -6,7 +6,11 @@ import { AthletePainDashboard } from "@/features/injury/athlete";
 export default async function AthletePainPage() {
   const profile = await requireProfile("athlete");
   return (
-    <WorkspaceShell role="athlete" name={profile.display_name}>
+    <WorkspaceShell
+      role="athlete"
+      name={profile.display_name}
+      accountId={profile.id}
+    >
       <AthletePainDashboard
         athleteId={profile.id}
         today={sessionTime(profile.timezone).date}

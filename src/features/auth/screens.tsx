@@ -13,11 +13,20 @@ import { useLocale } from "@/i18n/locale";
 import { AuthForm } from "./auth-form";
 import { Preferences, RoleField } from "./fields";
 import { logout } from "./actions";
+import { unsubscribeLocal } from "@/features/notifications/browser";
 
 export function SignOut() {
   const { copy } = useLocale();
   return (
-    <form action={logout}>
+    <form
+      action={async () => {
+        await Promise.race([
+          unsubscribeLocal().catch(() => undefined),
+          new Promise((resolve) => setTimeout(resolve, 1000)),
+        ]);
+        await logout();
+      }}
+    >
       <Button variant="ghost">{copy.logout}</Button>
     </form>
   );
