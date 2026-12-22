@@ -14,6 +14,14 @@ export type NotificationKind = z.infer<typeof kindSchema>;
 export const noticeSchema = z.object({
   id: z.uuid(),
   kind: kindSchema,
+  message: z
+    .object({
+      key: z.string(),
+      language: z.enum(["en", "si", "ta"]),
+      parameters: z.record(z.string(), z.union([z.number(), z.string()])),
+      text: z.string(),
+    })
+    .optional(),
   team_id: z.uuid().nullable(),
   plan_id: z.uuid().nullable(),
   local_day: z.string().nullable(),

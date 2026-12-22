@@ -46,7 +46,9 @@ export function AnalyticsDashboard({ athleteId }: { athleteId: string }) {
     viewed && data?.wellnessSeries.includes(viewed)
       ? viewed
       : data?.wellnessSeries[0];
-  const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+  const format = new Intl.NumberFormat(locale + "-LK", {
+    maximumFractionDigits: 2,
+  });
   const dates = new Intl.DateTimeFormat(locale + "-LK", {
     dateStyle: "medium",
     timeZone: "UTC",

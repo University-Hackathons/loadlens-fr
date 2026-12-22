@@ -93,7 +93,7 @@ export function ReportFilterControl({
 
 export function ReportDate({ date }: { date: string }) {
   const { locale } = useLocale();
-  const format = new Intl.DateTimeFormat(locale, {
+  const format = new Intl.DateTimeFormat(locale + "-LK", {
     dateStyle: "medium",
     timeZone: "UTC",
   });
@@ -104,7 +104,7 @@ export function ReportDate({ date }: { date: string }) {
 
 export function ReportTimestamp({ at }: { at: string }) {
   const { locale } = useLocale();
-  const format = new Intl.DateTimeFormat(locale, {
+  const format = new Intl.DateTimeFormat(locale + "-LK", {
     dateStyle: "medium",
     timeStyle: "short",
     timeZone: "Asia/Colombo",

@@ -10,8 +10,8 @@ import {
 } from "@/components/ui/select";
 import { languages, useLocale } from "@/i18n/locale";
 
-export function Preferences() {
-  const { copy } = useLocale();
+export function Preferences({ preview = false }: { preview?: boolean } = {}) {
+  const { copy, changeLocale } = useLocale();
   return (
     <div>
       <Label
@@ -25,7 +25,11 @@ export function Preferences() {
         render={({ field }) => (
           <Select
             value={field.value}
-            onValueChange={field.onChange}
+            onValueChange={(value) => {
+              if (!value) return;
+              field.onChange(value);
+              if (preview) changeLocale(value);
+            }}
             items={languages}
           >
             <SelectTrigger id="register-language">
@@ -33,7 +37,7 @@ export function Preferences() {
             </SelectTrigger>
             <SelectContent alignItemWithTrigger={false} className="min-w-0">
               {languages.map(({ value, label }) => (
-                <SelectItem key={value} value={value}>
+                <SelectItem key={value} value={value} lang={value}>
                   {label}
                 </SelectItem>
               ))}

@@ -8,8 +8,7 @@ function Spinner({
 }: ComponentProps<typeof LoaderCircleIcon>) {
   return (
     <LoaderCircleIcon
-      role="status"
-      aria-label="Loading"
+      aria-hidden="true"
       className={cn(
         "size-4 animate-spin motion-reduce:animate-none",
         className,

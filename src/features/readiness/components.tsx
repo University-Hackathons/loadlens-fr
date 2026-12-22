@@ -1,5 +1,7 @@
 "use client";
 
+import { TranslationReview } from "@/components/shared/translation-review";
+
 import { useState } from "react";
 import {
   CheckCircle2,
@@ -105,7 +107,9 @@ export function DataCompleteness({
 }) {
   const { locale } = useLocale();
   const text = readinessCopy(locale);
-  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+  const number = new Intl.NumberFormat(locale + "-LK", {
+    maximumFractionDigits: 1,
+  });
   return (
     <section className="space-y-2">
       <h3 className="font-semibold">{text("completeness")}</h3>
@@ -162,7 +166,9 @@ export function TriggeredIndicators({
 }) {
   const { locale } = useLocale();
   const text = readinessCopy(locale);
-  const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+  const format = new Intl.NumberFormat(locale + "-LK", {
+    maximumFractionDigits: 2,
+  });
   const [selected, setSelected] = useState<ReadinessIndicator>();
   return (
     <section className="space-y-2">
@@ -278,6 +284,7 @@ export function ReadinessSummary({
         </CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
+        <TranslationReview />
         <div className="flex flex-wrap items-center justify-between gap-2">
           <ReadinessBadge status={assessment.status} />
           <Timestamp assessment={assessment} />

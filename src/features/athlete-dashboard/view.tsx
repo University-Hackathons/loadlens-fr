@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -98,6 +99,7 @@ export function AthleteDashboardView({
 }) {
   const { locale, copy } = useLocale();
   const text = dashboardCopy(locale);
+  const messages = useTranslations("common");
   const analytics = analyticsCopy(locale);
   const readiness = readinessCopy(locale);
   const wellness = wellnessCopy(locale);
@@ -107,7 +109,9 @@ export function AthleteDashboardView({
   const assessment = data?.readiness
     ? presentAssessment(data.readiness, locale)
     : null;
-  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+  const number = new Intl.NumberFormat(locale + "-LK", {
+    maximumFractionDigits: 1,
+  });
   const dateTime = new Intl.DateTimeFormat(locale + "-LK", {
     timeZone: data?.timezone ?? "Asia/Colombo",
     dateStyle: "medium",
@@ -135,7 +139,7 @@ export function AthleteDashboardView({
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="min-w-0">
             <h1 className="page-title wrap-anywhere">
-              {text("hello")}, {name}
+              {messages("greeting", { name })}
             </h1>
             {data && (
               <time

@@ -27,7 +27,7 @@ const metrics = ["heatIndex", ...weatherMetrics] as const;
 type Metric = (typeof metrics)[number];
 
 function times(zone: string, locale: string) {
-  const time = new Intl.DateTimeFormat(locale, {
+  const time = new Intl.DateTimeFormat(locale + "-LK", {
     timeStyle: "short",
     timeZone: zone,
   });

@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { ChevronLeft, ChevronRight, Plus } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -41,17 +43,18 @@ export function TrainingCalendar({
   const [selected, select] = useState(date);
   const range = calendarRange(date, mode);
   const selectedDay = range.days.includes(selected) ? selected : date;
-  const titleFormat = new Intl.DateTimeFormat(locale, {
+  const messages = useTranslations("common");
+  const titleFormat = new Intl.DateTimeFormat(locale + "-LK", {
     timeZone: "UTC",
     month: "long",
     year: "numeric",
   });
-  const dayFormat = new Intl.DateTimeFormat(locale, {
+  const dayFormat = new Intl.DateTimeFormat(locale + "-LK", {
     timeZone: "UTC",
     day: "numeric",
     weekday: "short",
   });
-  const weekday = new Intl.DateTimeFormat(locale, {
+  const weekday = new Intl.DateTimeFormat(locale + "-LK", {
     timeZone: "UTC",
     weekday: "short",
   });
@@ -72,7 +75,7 @@ export function TrainingCalendar({
       >
         <span className="block font-medium">{plan.title}</span>
         <span className="block text-xs text-muted-foreground">
-          {new Intl.DateTimeFormat(locale, {
+          {new Intl.DateTimeFormat(locale + "-LK", {
             timeZone: plan.timezone,
             timeStyle: "short",
           }).format(new Date(plan.session_at))}{" "}
@@ -162,7 +165,9 @@ export function TrainingCalendar({
                 aria-label={
                   dayFormat.format(new Date(day + "T00:00:00Z")) +
                   " · " +
-                  (byDay.get(day)?.length ?? 0)
+                  messages("sessionCount", {
+                    count: byDay.get(day)?.length ?? 0,
+                  })
                 }
                 className={
                   "flex min-h-14 min-w-0 flex-col items-center justify-center rounded-md border p-1 sm:min-h-20 " +
@@ -203,7 +208,11 @@ export function TrainingCalendar({
                 <Button
                   size="icon-sm"
                   variant="ghost"
-                  aria-label={text("create") + " " + day}
+                  aria-label={
+                    text("create") +
+                    " " +
+                    dayFormat.format(new Date(day + "T00:00:00Z"))
+                  }
                   onClick={() => create(day)}
                 >
                   <Plus />

@@ -12,6 +12,12 @@ import {
 
 const timestamp = z.iso.datetime({ offset: true });
 const status = z.enum(["GO", "CAUTION", "STOP", "UNKNOWN"]);
+const explanation = z
+  .object({
+    key: z.string(),
+    parameters: z.record(z.string(), z.union([z.number(), z.string()])),
+  })
+  .optional();
 const optionalNumber = z.number().nullable();
 export const requestSchema = z.object({
   team_id: z.uuid(),
@@ -57,6 +63,7 @@ export const previewSchema = z.object({
     heat_index_c: optionalNumber,
     recommendation: status,
     reason: z.string(),
+    explanation,
     rule_version: z.string().nullable(),
     source: z.string().nullable(),
     school_directive: z.string().nullable(),
@@ -71,6 +78,7 @@ export const previewSchema = z.object({
       heat_index_c: optionalNumber,
       recommendation: status,
       reason: z.string(),
+      explanation,
     })
     .array(),
 }) satisfies z.ZodType<AssessmentPreview>;

@@ -1,5 +1,7 @@
 "use client";
 
+import { TranslationReview } from "@/components/shared/translation-review";
+
 import { useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
@@ -74,6 +76,7 @@ export function HeatAdvisor({
     : teams.data?.[0];
   return (
     <div className="mx-auto w-full max-w-6xl min-w-0 space-y-4">
+      <TranslationReview />
       <header className="flex flex-wrap items-end justify-between gap-3">
         <h1 className="page-title">{text("title")}</h1>
         {!!teams.data?.length && (

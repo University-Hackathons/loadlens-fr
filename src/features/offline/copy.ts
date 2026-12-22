@@ -1,6 +1,7 @@
-import type { Locale } from "@/i18n/locale";
+import type { Locale } from "@/i18n/config";
+import { featureCopy } from "@/i18n/messages";
 
-const messages = {
+export const messages = {
   title: ["Offline logging", "නොබැඳි සටහන්", "இணைப்பில்லா பதிவு"],
   online: ["Online", "සම්බන්ධයි", "இணைந்துள்ளது"],
   offline: ["Offline", "නොබැඳි", "இணைப்பில்லை"],
@@ -116,6 +117,5 @@ const messages = {
   ],
 } as const;
 export function offlineCopy(locale: Locale) {
-  const index = locale === "en" ? 0 : locale === "si" ? 1 : 2;
-  return (key: keyof typeof messages) => messages[key][index];
+  return featureCopy(messages, locale);
 }

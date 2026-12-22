@@ -1,9 +1,17 @@
+import { dictionaries } from "@/i18n/messages";
 import { firebaseConfig } from "@/features/notifications/config";
 
 // The sole root worker owns the offline shell and Firebase Messaging.
 export function GET() {
   const config = firebaseConfig();
+  const offlineMessage = Object.fromEntries(
+    Object.entries(dictionaries).map(([locale, messages]) => [
+      locale,
+      messages.prepareOffline,
+    ]),
+  );
   const script = `
+const offlineMessage = ${JSON.stringify(offlineMessage)};
 const SHELL_CACHE = "loadlens-shell-v1";
 const STATIC_CACHE = "loadlens-static-v1";
 const SHELL = "/offline";
@@ -26,10 +34,18 @@ async function refreshShell() {
     await Promise.all(Array.from(assets, async asset => {
       const url = new URL(asset,self.location.origin);
       const cached = isStatic(url) && await staticCache.match(url);
-      if (cached) return;
-      const file = await fetch(url, {credentials:"omit",cache:"reload",redirect:"error"});
+      const file = cached || await fetch(url, {credentials:"omit",cache:"reload",redirect:"error"});
       if (!file.ok) throw new Error("Shell asset unavailable");
-      await staticCache.put(url,file);
+      if (!cached) await staticCache.put(url,file.clone());
+      if (url.pathname.endsWith(".css")) {
+        const css = await file.text();
+        const fonts = [...css.matchAll(/url\\(["']?([^)"']+[.]woff2)["']?\\)/g)].map(match => new URL(match[1],url));
+        await Promise.all(fonts.filter(isStatic).map(async font => {
+          if (await staticCache.match(font)) return;
+          const response = await fetch(font,{credentials:"omit",redirect:"error"});
+          if (response.ok) await staticCache.put(font,response);
+        }));
+      }
     }));
     await (await caches.open(SHELL_CACHE)).put(SHELL,response);
   })().finally(() => { refreshing = undefined; });
@@ -60,7 +76,9 @@ self.addEventListener("fetch", event => {
         const shell = await (await caches.open(SHELL_CACHE)).match(SHELL);
         if (url.pathname === SHELL && shell) return shell;
         if (shell) return Response.redirect(new URL(SHELL,self.location.origin).href,302);
-        return new Response("LoadLens is offline. Reconnect to prepare offline logging.",{status:503,headers:{"Content-Type":"text/plain"}});
+        const language = self.navigator.language.split("-")[0];
+        const locale = Object.hasOwn(offlineMessage,language) ? language : "en";
+        return new Response(offlineMessage[locale],{status:503,headers:{"Content-Type":"text/plain; charset=utf-8","Content-Language":locale}});
       }
     })());
     return;

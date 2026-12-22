@@ -36,7 +36,9 @@ export function WorkloadPreview({
 }) {
   const { locale, copy } = useLocale();
   const text = plannerCopy(locale);
-  const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+  const format = new Intl.NumberFormat(locale + "-LK", {
+    maximumFractionDigits: 2,
+  });
   const value = (point: MetricPoint) =>
     point.value === null
       ? text(point.state === "insufficient" ? "insufficient" : "missing")

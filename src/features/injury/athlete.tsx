@@ -1,5 +1,7 @@
 "use client";
 
+import { TranslationReview } from "@/components/shared/translation-review";
+
 import { useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -146,6 +148,7 @@ export function AthletePainDashboard({
   }
   return (
     <div className="mx-auto w-full max-w-6xl min-w-0 space-y-4">
+      <TranslationReview />
       <h1 className="page-title">{text("title")}</h1>
       <div className="grid items-start gap-4 lg:grid-cols-2">
         <div className="space-y-4">
