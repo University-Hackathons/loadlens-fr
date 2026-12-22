@@ -1,5 +1,13 @@
 import type { Messages } from "./en";
 export const si: Messages = {
+  languageError: "භාෂා මනාපය සුරැකීමට නොහැකි විය. නැවත උත්සාහ කරන්න.",
+  durationMinutes: "මිනිත්තු {count, number}",
+  greeting: "ආයුබෝවන්, {name}",
+  sessionCount: "සැසි {count, number}",
+  safetyTranslationReview:
+    "සෞඛ්‍ය හා ආරක්ෂාව පිළිබඳ සිංහල සහ දෙමළ පරිවර්තන ස්වදේශීය භාෂා කථිකයන් සහ විෂය විශේෂඥයන් විසින් තවම සමාලෝචනය කිරීමට නියමිතයි.",
+  pageUnavailable: "පිටුව ලබාගත නොහැක",
+  prepareOffline: "නොබැඳි සටහන් සූදානම් කිරීමට නැවත සම්බන්ධ වන්න.",
   language: "භාෂාව",
   toggleTheme: "තේමාව වෙනස් කරන්න",
   openMenu: "මෙනුව විවෘත කරන්න",

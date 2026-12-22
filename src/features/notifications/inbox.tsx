@@ -62,7 +62,7 @@ function Row({
   const href = noticeHref(notice, role);
   const unread = notice.read_at === null;
   const title = t(notice.kind);
-  const date = new Intl.DateTimeFormat(locale, {
+  const date = new Intl.DateTimeFormat(locale + "-LK", {
     dateStyle: "medium",
     timeStyle: "short",
     timeZone: "Asia/Colombo",
@@ -97,6 +97,9 @@ function Row({
           </Link>
         ) : (
           <p className="font-medium">{title}</p>
+        )}
+        {!compact && notice.message?.language === locale && (
+          <p className="text-sm text-muted-foreground">{notice.message.text}</p>
         )}
         <p className="text-xs text-muted-foreground">
           <time dateTime={notice.created_at}>{date}</time> ·{" "}
@@ -137,7 +140,7 @@ export function NotificationBell({ accountId, role }: Props) {
   const trigger = useRef<HTMLButtonElement>(null);
   const queryClient = useQueryClient();
   const query = useQuery({
-    queryKey: [...key(accountId), "preview"],
+    queryKey: [...key(accountId), "preview", locale],
     queryFn: () => getInbox(false, 0, 5),
     staleTime: 15000,
     refetchInterval: 30000,
@@ -318,7 +321,7 @@ export function NotificationInbox({
   const [unreadOnly, setUnreadOnly] = useState(false);
   const [offset, setOffset] = useState(0);
   const query = useQuery({
-    queryKey: [...key(accountId), "inbox", unreadOnly, offset],
+    queryKey: [...key(accountId), "inbox", locale, unreadOnly, offset],
     queryFn: () => getInbox(unreadOnly, offset, pageSize),
   });
   const { mark, all } = useNoticeMutations(accountId);

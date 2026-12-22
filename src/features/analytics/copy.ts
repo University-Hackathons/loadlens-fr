@@ -1,6 +1,7 @@
-import type { Locale } from "@/i18n/locale";
+import type { Locale } from "@/i18n/config";
+import { featureCopy } from "@/i18n/messages";
 
-const messages = {
+export const messages = {
   overall: ["Overall wellness", "සමස්ත සුවතාව", "ஒட்டுமொத்த நலநிலை"],
   wellnessMetric: ["Wellness metric", "සුවතා අගය", "நலநிலை அளவீடு"],
   resetRange: ["Reset dates", "දින යළි සකසන්න", "தேதிகளை மீட்டமை"],
@@ -135,6 +136,5 @@ const messages = {
 } as const;
 
 export function analyticsCopy(locale: Locale) {
-  const index = locale === "en" ? 0 : locale === "si" ? 1 : 2;
-  return (key: keyof typeof messages) => messages[key][index];
+  return featureCopy(messages, locale);
 }

@@ -1,6 +1,7 @@
-import type { Locale } from "@/i18n/locale";
+import type { Locale } from "@/i18n/config";
+import { featureCopy } from "@/i18n/messages";
 
-const messages = {
+export const messages = {
   title: ["Daily wellness check-in", "දෛනික සුවතා සටහන", "தினசரி நலப் பதிவு"],
   complete: ["Completed today", "අද සම්පූර්ණයි", "இன்று முடிந்தது"],
   incomplete: ["Not completed today", "අද සම්පූර්ණ කර නැත", "இன்று முடிக்கவில்லை"],
@@ -91,6 +92,5 @@ export const scales = {
 } as const;
 
 export function wellnessCopy(locale: Locale) {
-  const index = locale === "en" ? 0 : locale === "si" ? 1 : 2;
-  return (key: keyof typeof messages) => messages[key][index];
+  return featureCopy(messages, locale);
 }

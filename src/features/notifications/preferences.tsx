@@ -331,7 +331,7 @@ export function NotificationPreferences({
                     dateTime={device.created_at}
                     className="text-xs text-muted-foreground"
                   >
-                    {new Intl.DateTimeFormat(locale, {
+                    {new Intl.DateTimeFormat(locale + "-LK", {
                       dateStyle: "medium",
                       timeStyle: "short",
                       timeZone: "Asia/Colombo",

@@ -1,5 +1,7 @@
+import type { Locale } from "@/i18n/config";
+import { featureCopy } from "@/i18n/messages";
 // Keep each message keyed for English, Sinhala and Tamil.
-const translations = {
+export const messages = {
   quickLog: ["Log training", "පුහුණුව සටහන් කරන්න", "பயிற்சியைப் பதிவு செய்"],
   duration: ["Duration (minutes)", "කාලය (මිනිත්තු)", "காலம் (நிமிடங்கள்)"],
   effort: [
@@ -103,7 +105,7 @@ const translations = {
   other: ["Other", "වෙනත්", "பிற"],
 } as const;
 
-const levels = [
+export const effortMessages = [
   ["Rest", "විවේකය", "ஓய்வு"],
   ["Very easy", "ඉතා පහසු", "மிக எளிது"],
   ["Easy", "පහසු", "எளிது"],
@@ -117,10 +119,10 @@ const levels = [
   ["Maximum effort", "උපරිම උත්සාහය", "அதிகபட்ச முயற்சி"],
 ] as const;
 
-export function trainingCopy(locale: "en" | "si" | "ta") {
+export function trainingCopy(locale: Locale) {
   const index = locale === "en" ? 0 : locale === "si" ? 1 : 2;
   return {
-    text: (key: keyof typeof translations) => translations[key][index],
-    efforts: levels.map((row) => row[index]),
+    text: featureCopy(messages, locale),
+    efforts: effortMessages.map((row) => row[index]),
   };
 }

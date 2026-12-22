@@ -163,7 +163,7 @@ export function AccountForm({
         icon={UserRound}
         autoComplete="name"
       />
-      <Preferences />
+      <Preferences preview={mode === "onboarding"} />
       {mode === "onboarding" && <Consent />}
     </AuthForm>
   );

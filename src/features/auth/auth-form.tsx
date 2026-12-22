@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { FormProvider, useForm } from "react-hook-form";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -40,6 +40,15 @@ export function AuthForm({
   const form = useForm<Record<string, unknown>>({
     defaultValues: { language: locale, choice: "athlete", ...defaults },
   });
+  const previousLocale = useRef(locale);
+  const { setValue } = form;
+  useEffect(() => {
+    if (previousLocale.current === locale) return;
+    previousLocale.current = locale;
+    if (mode === "onboarding" || mode === "register" || mode === "settings") {
+      setValue("language", locale);
+    }
+  }, [locale, mode, setValue]);
   const [error, setError] = useState<Awaited<ReturnType<typeof submit>>>();
   const send = form.handleSubmit(async (values) => {
     const parsed = forms[mode].safeParse(values);

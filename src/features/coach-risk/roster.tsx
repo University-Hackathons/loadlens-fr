@@ -36,7 +36,9 @@ export function CoverageDetails({
 }) {
   const { locale } = useLocale();
   const text = coachCopy(locale);
-  const number = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+  const number = new Intl.NumberFormat(locale + "-LK", {
+    maximumFractionDigits: 1,
+  });
   return (
     <dl className="flex flex-wrap gap-3 text-xs">
       {(["training", "wellness"] as const).map((key) => (

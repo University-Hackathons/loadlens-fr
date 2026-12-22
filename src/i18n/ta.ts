@@ -1,5 +1,13 @@
 import type { Messages } from "./en";
 export const ta: Messages = {
+  languageError: "மொழி விருப்பத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
+  durationMinutes: "{count, number} நிமிடங்கள்",
+  greeting: "வணக்கம், {name}",
+  sessionCount: "{count, number} அமர்வுகள்",
+  safetyTranslationReview:
+    "பாதுகாப்பு மற்றும் உடல்நலம் குறித்த சிங்கள, தமிழ் மொழிபெயர்ப்புகள் தாய்மொழிப் பேச்சாளர்கள் மற்றும் துறை நிபுணர்களின் மதிப்பாய்வுக்காகக் காத்திருக்கின்றன.",
+  pageUnavailable: "பக்கம் கிடைக்கவில்லை",
+  prepareOffline: "இணைப்பில்லா பதிவைத் தயாரிக்க மீண்டும் இணையத்துடன் இணையவும்.",
   language: "மொழி",
   toggleTheme: "தோற்றத்தை மாற்று",
   openMenu: "பட்டியலைத் திற",

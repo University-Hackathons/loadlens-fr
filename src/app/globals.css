@@ -248,3 +248,22 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Keep the template's Latin typography and provide local Indic glyphs everywhere. */
+:lang(si) {
+  --font-sans:
+    "Noto Sans Sinhala Variable", "Noto Sans Tamil Variable", system-ui,
+    sans-serif;
+}
+
+:lang(ta) {
+  --font-sans:
+    "Noto Sans Tamil Variable", "Noto Sans Sinhala Variable", system-ui,
+    sans-serif;
+}
+
+:lang(en) {
+  --font-sans:
+    system-ui, "Noto Sans Sinhala Variable", "Noto Sans Tamil Variable",
+    sans-serif;
+}

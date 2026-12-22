@@ -29,7 +29,10 @@ type Operation =
         accepted_policy: "v1";
       };
     }
-  | { path: "users/me"; body: Pick<Profile, "display_name" | "language"> };
+  | {
+      path: "users/me";
+      body: Partial<Pick<Profile, "display_name" | "language">>;
+    };
 
 export async function profileRequest(
   client: Client,

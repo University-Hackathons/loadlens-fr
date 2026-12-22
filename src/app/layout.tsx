@@ -3,7 +3,10 @@ import { cookies } from "next/headers";
 import type { ReactNode } from "react";
 import { LocaleProvider } from "@/i18n/locale";
 import { AppProviders } from "@/providers/app-providers";
+import "@fontsource-variable/noto-sans-sinhala";
+import "@fontsource-variable/noto-sans-tamil";
 import "./globals.css";
+import { localeCookie, resolveLocale } from "@/i18n/config";
 import { PwaRegistration } from "@/features/offline/register";
 
 export const metadata: Metadata = {
@@ -22,8 +25,7 @@ export default async function RootLayout({
 }: {
   children: ReactNode;
 }) {
-  const preference = (await cookies()).get("loadlens-locale")?.value;
-  const locale = preference === "si" || preference === "ta" ? preference : "en";
+  const locale = resolveLocale((await cookies()).get(localeCookie)?.value);
   return (
     <html lang={locale} suppressHydrationWarning>
       <body>

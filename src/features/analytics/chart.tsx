@@ -105,7 +105,7 @@ export function AnalyticsChart({
     dateStyle: "medium",
     timeZone: "UTC",
   });
-  const formatNumber = new Intl.NumberFormat(locale, {
+  const formatNumber = new Intl.NumberFormat(locale + "-LK", {
     maximumFractionDigits: 2,
   });
   const dateLabel = (day: string) =>

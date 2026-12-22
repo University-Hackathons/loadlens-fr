@@ -1,6 +1,7 @@
-import type { Locale } from "@/i18n/locale";
+import type { Locale } from "@/i18n/config";
+import { featureCopy } from "@/i18n/messages";
 
-const messages = {
+export const messages = {
   title: ["Session planner", "සැසි සැලසුම්කරු", "அமர்வு திட்டமிடல்"],
   week: ["Week", "සතිය", "வாரம்"],
   month: ["Month", "මාසය", "மாதம்"],
@@ -147,6 +148,5 @@ const messages = {
   legacy: ["Previous assignment", "පෙර පැවරුම", "முந்தைய ஒதுக்கீடு"],
 } as const;
 export function plannerCopy(locale: Locale) {
-  const index = locale === "en" ? 0 : locale === "si" ? 1 : 2;
-  return (key: keyof typeof messages) => messages[key][index];
+  return featureCopy(messages, locale);
 }

@@ -1,4 +1,12 @@
 export const en = {
+  languageError: "Couldn’t save the language preference. Try again.",
+  durationMinutes: "{count, plural, one {# minute} other {# minutes}}",
+  greeting: "Hello, {name}",
+  sessionCount: "{count, plural, one {# session} other {# sessions}}",
+  safetyTranslationReview:
+    "Sinhala and Tamil translations of safety and health information are pending review by native speakers and subject specialists.",
+  pageUnavailable: "Page unavailable",
+  prepareOffline: "Reconnect to prepare offline logging.",
   language: "Language",
   toggleTheme: "Toggle theme",
   openMenu: "Open menu",

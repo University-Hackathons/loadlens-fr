@@ -6,6 +6,7 @@ import { z } from "zod";
 import { ApiError, apiRequest } from "@/services/api";
 import { safeAuthReturnTo } from "@/components/auth/return-to";
 import { forms, destination, type Mode, type Profile } from "./schema";
+import { isLocale, localeCookie, localeCookieOptions } from "@/i18n/config";
 import { supabase, profileRequest, handleFailure } from "./server";
 
 async function finish(profile: Profile, returnTo?: unknown): Promise<never> {
@@ -17,11 +18,37 @@ async function finish(profile: Profile, returnTo?: unknown): Promise<never> {
 }
 
 async function rememberLanguage(language: Profile["language"]) {
-  (await cookies()).set("loadlens-locale", language, {
-    path: "/",
-    sameSite: "lax",
-    maxAge: 31536000,
-  });
+  (await cookies()).set(localeCookie, language, localeCookieOptions);
+}
+
+export async function updateLanguagePreference(
+  value: unknown,
+): Promise<boolean> {
+  if (!isLocale(value)) return false;
+  const client = await supabase(true);
+  try {
+    if (client && (await client.auth.getSession()).data.session) {
+      try {
+        const profile = await profileRequest(client);
+        if (profile.status === "active" && profile.language !== value) {
+          await profileRequest(client, {
+            path: "users/me",
+            body: { language: value },
+          });
+        }
+      } catch (error) {
+        if (
+          !(error instanceof ApiError) ||
+          ![401, 404].includes(error.status ?? 0)
+        )
+          throw error;
+      }
+    }
+    await rememberLanguage(value);
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export async function logout() {

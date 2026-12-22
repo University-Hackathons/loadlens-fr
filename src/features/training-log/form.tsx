@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { useRef, useState, type FormEvent } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -43,6 +45,7 @@ export function SessionForm({
   offlineSave?: (payload: TrainingPayload, id: string) => Promise<void>;
 }) {
   const { locale, copy } = useLocale();
+  const messages = useTranslations("common");
   const { text, efforts } = trainingCopy(locale);
   const [error, setError] = useState<
     "trainingInvalid" | "trainingMissing" | "trainingError"
@@ -297,7 +300,10 @@ export function SessionForm({
                 {selectedPlan?.duration_minutes != null &&
                   selectedPlan.expected_rpe != null && (
                     <p className="text-xs text-muted-foreground">
-                      {text("prescribed")} · {selectedPlan.duration_minutes} min
+                      {text("prescribed")} ·{" "}
+                      {messages("durationMinutes", {
+                        count: selectedPlan.duration_minutes,
+                      })}
                       · RPE {selectedPlan.expected_rpe}
                     </p>
                   )}

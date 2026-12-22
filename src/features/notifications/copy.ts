@@ -1,6 +1,7 @@
-import type { Locale } from "@/i18n/locale";
+import type { Locale } from "@/i18n/config";
+import { featureCopy } from "@/i18n/messages";
 
-const messages = {
+export const messages = {
   title: ["Notifications", "දැනුම්දීම්", "அறிவிப்புகள்"],
   unread: ["Unread", "නොකියවූ", "படிக்காதவை"],
   all: ["All notifications", "සියලු දැනුම්දීම්", "அனைத்து அறிவிப்புகள்"],
@@ -163,6 +164,5 @@ const messages = {
 } as const;
 
 export function notificationCopy(locale: Locale) {
-  const index = locale === "en" ? 0 : locale === "si" ? 1 : 2;
-  return (key: keyof typeof messages) => messages[key][index];
+  return featureCopy(messages, locale);
 }

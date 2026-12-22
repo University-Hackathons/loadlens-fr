@@ -1,5 +1,7 @@
 "use client";
 
+import { useTranslations } from "next-intl";
+
 import { useEffect, useRef, useState } from "react";
 import { Wifi, WifiOff, CloudUpload } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -165,6 +167,7 @@ function ConflictActions({
 
 export function LocalQueue({ accountId }: { accountId: string }) {
   const { locale } = useLocale();
+  const messages = useTranslations("common");
   const t = offlineCopy(locale);
   const records = useRecords(accountId);
   const online = useOnline();
@@ -199,7 +202,7 @@ export function LocalQueue({ accountId }: { accountId: string }) {
                 <div>
                   <p className="font-medium">{t(record.kind)}</p>
                   <p className="text-xs text-muted-foreground">
-                    {new Intl.DateTimeFormat(locale, {
+                    {new Intl.DateTimeFormat(locale + "-LK", {
                       dateStyle: "medium",
                       timeStyle: "short",
                       timeZone: "Asia/Colombo",
@@ -214,8 +217,10 @@ export function LocalQueue({ accountId }: { accountId: string }) {
               </div>
               {record.payload && "duration_minutes" in record.payload && (
                 <p className="text-sm text-muted-foreground">
-                  {record.payload.duration_minutes} min · RPE{" "}
-                  {record.payload.rpe}
+                  {messages("durationMinutes", {
+                    count: record.payload.duration_minutes,
+                  })}{" "}
+                  · RPE {record.payload.rpe}
                 </p>
               )}
               {record.payload && "wellness_date" in record.payload && (

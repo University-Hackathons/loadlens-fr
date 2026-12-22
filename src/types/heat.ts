@@ -40,6 +40,7 @@ export type VenueAssessment = {
   heat_index_c: number | null;
   recommendation: HeatStatus;
   reason: string;
+  explanation?: { key: string; parameters: Record<string, number | string> };
   rule_version: string | null;
   source: string | null;
   school_directive: string | null;
@@ -54,7 +55,7 @@ export type AssessmentPreview = {
   hourly: WeatherHour[];
   alternatives: (Pick<
     VenueAssessment,
-    "heat_index_c" | "recommendation" | "reason"
+    "heat_index_c" | "recommendation" | "reason" | "explanation"
   > & { time: string })[];
 };
 

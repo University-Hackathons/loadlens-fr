@@ -1,5 +1,7 @@
 "use client";
 
+import { TranslationReview } from "@/components/shared/translation-review";
+
 import { useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -54,6 +56,7 @@ export function CoachInjuryInbox({
     : teams.data?.[0];
   return (
     <div className="mx-auto w-full max-w-6xl min-w-0 space-y-4">
+      <TranslationReview />
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0 space-y-1">
           <h1 className="page-title">{text("inbox")}</h1>

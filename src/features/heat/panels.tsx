@@ -68,9 +68,9 @@ export function HeatValue({
   if (value == null) return <>{heatCopy(locale)("missing")}</>;
   return (
     <>
-      {new Intl.NumberFormat(locale, { maximumFractionDigits: 1 }).format(
-        value,
-      )}{" "}
+      {new Intl.NumberFormat(locale + "-LK", {
+        maximumFractionDigits: 1,
+      }).format(value)}{" "}
       {unit}
     </>
   );
@@ -92,7 +92,7 @@ export function ForecastWarning({ state }: { state: ForecastState }) {
 
 export function HeatTimestamp({ at, zone }: { at: string; zone: string }) {
   const { locale } = useLocale();
-  const formatted = new Intl.DateTimeFormat(locale, {
+  const formatted = new Intl.DateTimeFormat(locale + "-LK", {
     dateStyle: "medium",
     timeStyle: "short",
     timeZone: zone,
