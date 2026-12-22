@@ -22,6 +22,7 @@ export const sessionFields = z.object({
 });
 export const trainingLog = sessionFields.extend({
   id: z.uuid(),
+  version: z.number().int().positive(),
   session_load: z.number().int().nonnegative(),
 });
 export const plan = z.object({

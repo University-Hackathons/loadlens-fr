@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import { useFormContext, useWatch } from "react-hook-form";
 import { Mail, Hash, UserRound } from "lucide-react";
 import Link from "next/link";
@@ -13,13 +14,37 @@ import { useLocale } from "@/i18n/locale";
 import { AuthForm } from "./auth-form";
 import { Preferences, RoleField } from "./fields";
 import { logout } from "./actions";
+import { offlineCopy } from "@/features/offline/copy";
+import {
+  discardAccount,
+  lockAccount,
+  recordCount,
+} from "@/features/offline/db";
 import { unsubscribeLocal } from "@/features/notifications/browser";
 
-export function SignOut() {
-  const { copy } = useLocale();
+export function SignOut({ accountId }: { accountId?: string } = {}) {
+  const { copy, locale } = useLocale();
+  const t = offlineCopy(locale);
+  const [offlineError, setOfflineError] = useState(false);
   return (
     <form
       action={async () => {
+        if (!navigator.onLine) {
+          setOfflineError(true);
+          return;
+        }
+        const owner = accountId;
+        if (owner) {
+          const count = await recordCount(owner).catch(() => null);
+          if (count === null || count > 0) {
+            if (!window.confirm(t("signOutConfirm"))) return;
+            await discardAccount(owner).catch(() => undefined);
+          } else {
+            await lockAccount(owner).catch(() => undefined);
+          }
+        } else {
+          await lockAccount().catch(() => undefined);
+        }
         await Promise.race([
           unsubscribeLocal().catch(() => undefined),
           new Promise((resolve) => setTimeout(resolve, 1000)),
@@ -28,6 +53,14 @@ export function SignOut() {
       }}
     >
       <Button variant="ghost">{copy.logout}</Button>
+      {offlineError && (
+        <p role="alert" className="text-sm text-muted-foreground">
+          {t("signOutOffline")}{" "}
+          <a href="/offline" className="underline">
+            {t("title")}
+          </a>
+        </p>
+      )}
     </form>
   );
 }
@@ -100,9 +133,11 @@ function Consent() {
 export function AccountForm({
   mode,
   defaults,
+  accountId,
 }: {
   mode: "onboarding" | "settings";
   defaults: Record<string, string>;
+  accountId?: string;
 }) {
   const { copy } = useLocale();
   return (
@@ -117,7 +152,7 @@ export function AccountForm({
           {mode === "settings" && (
             <Link href="/dashboard">{copy.dashboard}</Link>
           )}
-          <SignOut />
+          <SignOut accountId={accountId} />
         </>
       }
     >
