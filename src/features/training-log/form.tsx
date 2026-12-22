@@ -20,6 +20,7 @@ import {
   type TrainingLog,
 } from "./schema";
 import { saveLog } from "./actions";
+import type { TrainingPayload } from "@/features/offline/model";
 
 export const selectClass =
   "h-11 w-full min-w-0 rounded-lg border border-input bg-card px-2.5 text-base focus-visible:outline-2 focus-visible:outline-ring md:text-sm";
@@ -32,12 +33,14 @@ export function SessionForm({
   planError,
   saved,
   busyChanged,
+  offlineSave,
 }: {
   existing?: TrainingLog;
   plans: Plan[];
   planError: boolean;
   saved: (log: TrainingLog) => void;
   busyChanged?: (busy: boolean) => void;
+  offlineSave?: (payload: TrainingPayload, id: string) => Promise<void>;
 }) {
   const { locale, copy } = useLocale();
   const { text, efforts } = trainingCopy(locale);
@@ -81,7 +84,11 @@ export function SessionForm({
     rpe >= 0 &&
     rpe <= 10;
   const { errors } = form.formState;
-  const mutation = useMutation({ mutationFn: saveLogFields, retry: false });
+  const mutation = useMutation({
+    mutationFn: saveLogFields,
+    retry: false,
+    networkMode: offlineSave ? "always" : "online",
+  });
   async function saveLogFields(values: FormValues) {
     let target: Parameters<typeof saveLog>[1];
     let teamId =
@@ -105,6 +112,18 @@ export function SessionForm({
       values.session_at === colomboInput(new Date(existing.session_at))
         ? existing.session_at
         : fromColomboInput(values.session_at);
+    if (offlineSave && !existing && "idempotency_id" in target && timestamp) {
+      await offlineSave(
+        {
+          activity: values.activity,
+          duration_minutes: values.duration_minutes,
+          rpe: values.rpe,
+          session_at: timestamp,
+        },
+        target.idempotency_id,
+      );
+      return { queued: true } as const;
+    }
     return saveLog(
       {
         ...values,
@@ -129,6 +148,7 @@ export function SessionForm({
         setError(undefined);
         try {
           const result = await mutation.mutateAsync(values);
+          if ("queued" in result) return;
           if (result.error) {
             if (result.error === "trainingInvalid") ticket.current = null;
             setError(result.error);
@@ -234,7 +254,8 @@ export function SessionForm({
         >
           <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-2 text-sm font-medium">
             <span>
-              {text("sessionTime").split(" (")[0]} · {text("trainingNotes")}
+              {text("sessionTime").split(" (")[0]}{" "}
+              {!offlineSave && " · " + text("trainingNotes")}
             </span>
             <ChevronDown className="size-4 shrink-0" />
           </summary>
@@ -248,63 +269,67 @@ export function SessionForm({
                 {...form.register("session_at")}
               />
             </div>
-            <div className="space-y-1">
-              <Label htmlFor="log-plan">
-                {text("plan")} · {copy.optional}
-              </Label>
-              <select
-                id="log-plan"
-                className={selectClass}
-                {...form.register("planned_session_id")}
-              >
-                <option value="">{text("noPlan")}</option>
-                {existing?.planned_session_id &&
-                  !plans.some(
-                    (plan) => plan.id === existing.planned_session_id,
-                  ) && (
-                    <option value={existing.planned_session_id}>
-                      {text("linkedPlan")}
+            {!offlineSave && (
+              <div className="space-y-1">
+                <Label htmlFor="log-plan">
+                  {text("plan")} · {copy.optional}
+                </Label>
+                <select
+                  id="log-plan"
+                  className={selectClass}
+                  {...form.register("planned_session_id")}
+                >
+                  <option value="">{text("noPlan")}</option>
+                  {existing?.planned_session_id &&
+                    !plans.some(
+                      (plan) => plan.id === existing.planned_session_id,
+                    ) && (
+                      <option value={existing.planned_session_id}>
+                        {text("linkedPlan")}
+                      </option>
+                    )}
+                  {plans.map((plan) => (
+                    <option key={plan.id} value={plan.id}>
+                      {plan.title} · {format.format(new Date(plan.session_at))}
                     </option>
+                  ))}
+                </select>
+                {selectedPlan?.duration_minutes != null &&
+                  selectedPlan.expected_rpe != null && (
+                    <p className="text-xs text-muted-foreground">
+                      {text("prescribed")} · {selectedPlan.duration_minutes} min
+                      · RPE {selectedPlan.expected_rpe}
+                    </p>
                   )}
-                {plans.map((plan) => (
-                  <option key={plan.id} value={plan.id}>
-                    {plan.title} · {format.format(new Date(plan.session_at))}
-                  </option>
-                ))}
-              </select>
-              {selectedPlan?.duration_minutes != null &&
-                selectedPlan.expected_rpe != null && (
-                  <p className="text-xs text-muted-foreground">
-                    {text("prescribed")} · {selectedPlan.duration_minutes} min ·
-                    RPE {selectedPlan.expected_rpe}
+                {(selectedPlan?.team_id ||
+                  (existing?.team_id &&
+                    (!planId || planId === existing.planned_session_id))) && (
+                  <p className="text-sm text-muted-foreground">
+                    {text("sharedPlan")}
                   </p>
                 )}
-              {(selectedPlan?.team_id ||
-                (existing?.team_id &&
-                  (!planId || planId === existing.planned_session_id))) && (
-                <p className="text-sm text-muted-foreground">
-                  {text("sharedPlan")}
-                </p>
-              )}
-              {planError && (
-                <p className="text-muted-foreground">
-                  {text("planUnavailable")}
-                </p>
-              )}
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="log-notes">
-                {text("trainingNotes")} · {copy.optional}
-              </Label>
-              <textarea
-                id="log-notes"
-                rows={2}
-                maxLength={1000}
-                aria-invalid={!!errors.notes}
-                className="w-full rounded-lg border border-input bg-card p-2.5 text-base focus-visible:outline-2 focus-visible:outline-ring"
-                {...form.register("notes")}
-              />
-            </div>
+                {planError && (
+                  <p className="text-muted-foreground">
+                    {text("planUnavailable")}
+                  </p>
+                )}
+              </div>
+            )}
+            {!offlineSave && (
+              <div className="space-y-1">
+                <Label htmlFor="log-notes">
+                  {text("trainingNotes")} · {copy.optional}
+                </Label>
+                <textarea
+                  id="log-notes"
+                  rows={2}
+                  maxLength={1000}
+                  aria-invalid={!!errors.notes}
+                  className="w-full rounded-lg border border-input bg-card p-2.5 text-base focus-visible:outline-2 focus-visible:outline-ring"
+                  {...form.register("notes")}
+                />
+              </div>
+            )}
           </div>
         </details>
       </fieldset>

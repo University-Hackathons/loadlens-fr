@@ -42,6 +42,8 @@ export type FormInput = z.input<typeof formSchema>;
 export type FormValues = z.infer<typeof formSchema>;
 
 export const entry = ratings.extend({
+  id: z.uuid(),
+  version: z.number().int().positive(),
   wellness_date: z.iso.date(),
   notes: note.nullable(),
 });

@@ -12,6 +12,13 @@ import { SignOut } from "@/features/auth/screens";
 import { SidebarTrigger, SidebarInset } from "@/components/ui/sidebar";
 import { useLocale } from "@/i18n/locale";
 import type { Role } from "@/lib/navigation";
+import {
+  useVerifiedWorkspace,
+  useOfflineAccount,
+  useOnline,
+  useForegroundSync,
+} from "@/features/offline/hooks";
+import { ConnectionStatus, OfflineLogging } from "@/features/offline/workspace";
 
 // Presentation only. This component does not grant access to protected data.
 export function WorkspaceShell({
@@ -26,6 +33,14 @@ export function WorkspaceShell({
   children: ReactNode;
 }) {
   const { copy } = useLocale();
+  useVerifiedWorkspace(accountId, role);
+  const { account } = useOfflineAccount();
+  const online = useOnline();
+  const athleteAccount =
+    role === "athlete" && account?.accountId === accountId
+      ? account
+      : undefined;
+  useForegroundSync(athleteAccount?.accountId);
   return (
     <>
       <AppSidebar role={role} />
@@ -58,7 +73,7 @@ export function WorkspaceShell({
                   <Link href="/settings" className="text-primary">
                     {copy.settings}
                   </Link>
-                  <SignOut />
+                  <SignOut accountId={accountId} />
                 </div>
               </details>
               <LanguageSwitcher className="w-20 sm:w-28" />
@@ -67,7 +82,15 @@ export function WorkspaceShell({
           </div>
         </header>
         <div className="flex w-full min-w-0 flex-1 flex-col gap-4 bg-background p-4 text-foreground max-md:pb-[calc(5rem+env(safe-area-inset-bottom))] lg:gap-6 lg:p-6">
-          {children}
+          <ConnectionStatus accountId={athleteAccount?.accountId} />
+          {!online && athleteAccount ? (
+            <OfflineLogging
+              key={athleteAccount.accountId}
+              account={athleteAccount}
+            />
+          ) : (
+            children
+          )}
         </div>
       </SidebarInset>
       <MobileBottomNav role={role} />

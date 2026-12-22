@@ -1,9 +1,81 @@
 import { firebaseConfig } from "@/features/notifications/config";
 
-// Shared root worker: future PWA lifecycle and caching can be added here.
+// The sole root worker owns the offline shell and Firebase Messaging.
 export function GET() {
   const config = firebaseConfig();
   const script = `
+const SHELL_CACHE = "loadlens-shell-v1";
+const STATIC_CACHE = "loadlens-static-v1";
+const SHELL = "/offline";
+const publicAssets = ["/manifest.webmanifest","/icons/icon-192.png","/icons/icon-512.png","/icons/maskable-512.png"];
+const isStatic = url => url.origin === self.location.origin && url.pathname.startsWith("/_next/static/");
+let refreshing;
+async function refreshShell() {
+  if (refreshing) return refreshing;
+  refreshing = (async () => {
+    // Only the explicitly anonymous shell is stored; no authenticated pages or RSC responses.
+    const response = await fetch(SHELL, {credentials:"omit",cache:"reload",redirect:"error"});
+    if (!response.ok || !response.headers.get("content-type")?.includes("text/html")) throw new Error("Shell unavailable");
+    const html = await response.clone().text();
+    const assets = new Set(publicAssets);
+    for (const match of html.matchAll(/(?:src|href)="([^"]+)"/g)) {
+      const url = new URL(match[1], self.location.origin);
+      if (isStatic(url)) assets.add(url.href);
+    }
+    const staticCache = await caches.open(STATIC_CACHE);
+    await Promise.all(Array.from(assets, async asset => {
+      const url = new URL(asset,self.location.origin);
+      const cached = isStatic(url) && await staticCache.match(url);
+      if (cached) return;
+      const file = await fetch(url, {credentials:"omit",cache:"reload",redirect:"error"});
+      if (!file.ok) throw new Error("Shell asset unavailable");
+      await staticCache.put(url,file);
+    }));
+    await (await caches.open(SHELL_CACHE)).put(SHELL,response);
+  })().finally(() => { refreshing = undefined; });
+  return refreshing;
+}
+self.addEventListener("install", event => {
+  event.waitUntil(refreshShell().then(() => self.skipWaiting()));
+});
+self.addEventListener("activate", event => {
+  event.waitUntil((async () => {
+    for (const name of await caches.keys()) {
+      if ((name.startsWith("loadlens-shell-") || name.startsWith("loadlens-static-")) && name !== SHELL_CACHE && name !== STATIC_CACHE) await caches.delete(name);
+    }
+    await self.clients.claim();
+  })());
+});
+self.addEventListener("message", event => {
+  if (event.data?.type === "refresh-offline-shell") event.waitUntil(refreshShell().catch(() => undefined));
+});
+self.addEventListener("fetch", event => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== self.location.origin) return;
+  if (request.mode === "navigate") {
+    event.respondWith((async () => {
+      try { return await fetch(request); }
+      catch {
+        const shell = await (await caches.open(SHELL_CACHE)).match(SHELL);
+        if (url.pathname === SHELL && shell) return shell;
+        if (shell) return Response.redirect(new URL(SHELL,self.location.origin).href,302);
+        return new Response("LoadLens is offline. Reconnect to prepare offline logging.",{status:503,headers:{"Content-Type":"text/plain"}});
+      }
+    })());
+    return;
+  }
+  if (isStatic(url) || publicAssets.includes(url.pathname)) {
+    event.respondWith((async () => {
+      const cache = await caches.open(STATIC_CACHE);
+      const cached = await cache.match(url);
+      if (cached) return cached;
+      const response = await fetch(request);
+      if (response.ok && response.type === "basic") await cache.put(url,response.clone());
+      return response;
+    })());
+  }
+});
 self.addEventListener("notificationclick", event => {
   event.stopImmediatePropagation();
   event.notification.close();
@@ -18,11 +90,13 @@ self.addEventListener("notificationclick", event => {
 ${
   config
     ? `
+try {
 importScripts("https://www.gstatic.com/firebasejs/13.0.0/firebase-app-compat.js","https://www.gstatic.com/firebasejs/13.0.0/firebase-messaging-compat.js");
 firebase.initializeApp(${JSON.stringify(config.options)});
 firebase.messaging().onBackgroundMessage(payload => {
   if (!payload.notification) return self.registration.showNotification("LoadLens", {body:"Open LoadLens to view an update."});
 });
+} catch { /* Offline shell remains usable when Firebase is unavailable. */ }
 `
     : ""
 }

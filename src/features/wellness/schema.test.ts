@@ -24,7 +24,12 @@ it("requires all five ranks and validates optional notes", () => {
 });
 
 it("preserves missing days and resolves month boundaries without timezone drift", () => {
-  const record = { ...answers, wellness_date: "2025-03-01" };
+  const record = {
+    ...answers,
+    id: "db8d6056-558c-41f9-85ad-e7a7ebf3f9f2",
+    version: 2,
+    wellness_date: "2025-03-01",
+  };
   expect(
     todayResult.parse({ wellness_date: "2025-03-01", record: null }).record,
   ).toBeNull();

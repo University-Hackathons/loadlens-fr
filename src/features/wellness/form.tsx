@@ -20,8 +20,10 @@ export function CheckInForm({
   busy,
   submit,
   cancel,
+  offline = false,
 }: {
   existing?: Entry;
+  offline?: boolean;
   busy: boolean;
   submit: (values: FormValues) => void;
   cancel?: () => void;
@@ -99,30 +101,32 @@ export function CheckInForm({
           );
         })}
       </fieldset>
-      <details
-        open={existing?.notes || errors.notes ? true : undefined}
-        className="rounded-lg border px-3"
-      >
-        <summary className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium">
-          {text("optionalNotes")}
-        </summary>
-        <div className="space-y-2 pb-3">
-          <Label htmlFor={id + "-notes"}>{text("notes")}</Label>
-          <p className="text-xs text-muted-foreground" id={id + "-privacy"}>
-            {text("privacy")}
-          </p>
-          <textarea
-            rows={2}
-            id={id + "-notes"}
-            aria-describedby={id + "-privacy"}
-            aria-invalid={!!errors.notes}
-            disabled={busy}
-            maxLength={1000}
-            className="w-full rounded-md border bg-card p-2 text-base focus-visible:outline-2 focus-visible:outline-ring"
-            {...form.register("notes")}
-          />
-        </div>
-      </details>
+      {!offline && (
+        <details
+          open={existing?.notes || errors.notes ? true : undefined}
+          className="rounded-lg border px-3"
+        >
+          <summary className="flex min-h-11 cursor-pointer items-center gap-2 text-sm font-medium">
+            {text("optionalNotes")}
+          </summary>
+          <div className="space-y-2 pb-3">
+            <Label htmlFor={id + "-notes"}>{text("notes")}</Label>
+            <p className="text-xs text-muted-foreground" id={id + "-privacy"}>
+              {text("privacy")}
+            </p>
+            <textarea
+              rows={2}
+              id={id + "-notes"}
+              aria-describedby={id + "-privacy"}
+              aria-invalid={!!errors.notes}
+              disabled={busy}
+              maxLength={1000}
+              className="w-full rounded-md border bg-card p-2 text-base focus-visible:outline-2 focus-visible:outline-ring"
+              {...form.register("notes")}
+            />
+          </div>
+        </details>
+      )}
       {invalid && answered < metrics.length && (
         <p role="alert" className="text-sm text-destructive">
           {text("invalid")}
