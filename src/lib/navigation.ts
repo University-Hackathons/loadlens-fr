@@ -1,5 +1,10 @@
 import {
   Activity,
+  Building2,
+  ClipboardCheck,
+  Settings2,
+  ShieldCheck,
+  FileClock,
   CalendarDays,
   HeartPulse,
   ClipboardList,
@@ -35,6 +40,15 @@ export const navigation: Record<Role, NavItem[]> = {
   admin: [
     { label: "dashboard", href: "/admin", icon: LayoutDashboard },
     { label: "users", href: "/admin/users", icon: UserRoundCog },
+    { label: "adminCoaches", href: "/admin/coaches", icon: ClipboardCheck },
+    {
+      label: "adminInstitutions",
+      href: "/admin/institutions",
+      icon: Building2,
+    },
     { label: "teams", href: "/admin/teams", icon: Users },
+    { label: "adminLimits", href: "/admin/limits", icon: Settings2 },
+    { label: "adminAudit", href: "/admin/audit", icon: FileClock },
+    { label: "adminPrivacy", href: "/admin/privacy", icon: ShieldCheck },
   ],
 };
