@@ -1,0 +1,11 @@
+# Reporting interfaces
+
+Athletes open **Reports** at `/athlete/reports`. Coaches open **Reports** at `/coach/reports` and choose an owned team. Weekly reports follow the Monday–Sunday week containing the selected date. Custom and season reports use inclusive start and end dates in the browser. The API receives an exclusive end date. The season view starts with an editable 90-day range, with a maximum range of 366 days.
+
+Training load sums available session load, which is duration in minutes multiplied by reported exertion. Missing observations are displayed as gaps and unavailable values. Confirmed rest can produce a recorded zero. Wellness values come from the backend's 0–100 normalized rating. Session compliance uses elapsed assignments with linked training logs. Check-in compliance uses the distinct days covered by those assignments. A rate is unavailable when there are no eligible assignments. Squad totals reflect visible observations for currently eligible athletes. Readiness counts represent athlete-days reconstructed using training and wellness information and the reported rule set. Historical heat advisories describe estimates at the time they were recorded.
+
+The frontend uses `GET /api/v1/reports/me`, `GET /api/v1/reports/teams/{team_id}`, and `GET /api/v1/reports/teams/{team_id}/export`. CSV is generated and authorized by FastAPI for the applied team and period. It contains aggregate report data and heat history. Individual athlete labels and compliance rows are confined to the authorized on-screen view. The print layout shows the applied period and report content with the navigation, filters, and action buttons hidden.
+
+Apply backend migration `0016_reports` before using the interfaces. No new environment variables are required.
+
+To verify, open an athlete report and switch from a recorded week to an empty date range. As a coach, apply a season range, confirm the date and selected team, download a CSV, and open print preview. Switch to an empty owned team and check that missing values and zero counts remain distinct. The live browser tests accept disposable `REPORT_ATHLETE` and `REPORT_COACH` Supabase SSR session cookies. Seed the coach with Falcons and Z Empty squad, and a shared athlete observation and Report Venue heat record for Falcons.
