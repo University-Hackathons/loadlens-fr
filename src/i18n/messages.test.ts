@@ -9,6 +9,7 @@ import { messages as heat } from "@/features/heat/copy";
 import { messages as injury } from "@/features/injury/copy";
 import { messages as notifications } from "@/features/notifications/copy";
 import { messages as offline } from "@/features/offline/copy";
+import { messages as reports } from "@/features/reports/copy";
 import { messages as readiness } from "@/features/readiness/copy";
 import { messages as planner } from "@/features/session-planner/copy";
 import {
@@ -26,6 +27,7 @@ const features = {
   notifications,
   offline,
   readiness,
+  reports,
   planner,
   training,
   wellness,

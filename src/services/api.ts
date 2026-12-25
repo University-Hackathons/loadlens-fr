@@ -13,7 +13,7 @@ export class ApiError extends Error {
   }
 }
 
-function apiUrl(path: string) {
+export function apiUrl(path: string) {
   const raw = process.env.NEXT_PUBLIC_API_URL;
   if (!raw || !URL.canParse(raw)) {
     throw new ApiError(

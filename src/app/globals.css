@@ -267,3 +267,36 @@
     system-ui, "Noto Sans Sinhala Variable", "Noto Sans Tamil Variable",
     sans-serif;
 }
+
+@media print {
+  body:has(.loadlens-report) [data-slot="sidebar"],
+  body:has(.loadlens-report) [data-slot="mobile-nav"],
+  body:has(.loadlens-report) [data-slot="sidebar-inset"] > header,
+  body:has(.loadlens-report)
+    [data-slot="sidebar-inset"]
+    > div
+    > :not(.loadlens-report) {
+    display: none !important;
+  }
+
+  body:has(.loadlens-report) [data-slot="sidebar-inset"] {
+    margin: 0 !important;
+  }
+
+  body:has(.loadlens-report),
+  body:has(.loadlens-report) [data-slot="sidebar-inset"] > div {
+    background: white !important;
+    color: black !important;
+    padding: 0 !important;
+  }
+
+  .loadlens-report {
+    --card: white;
+    --card-foreground: black;
+    --foreground: black;
+    --muted-foreground: #333;
+    --primary: #1646a0;
+    --background: white;
+    --border: #aaa;
+  }
+}
