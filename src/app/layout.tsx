@@ -7,6 +7,7 @@ import "@fontsource-variable/noto-sans-sinhala";
 import "@fontsource-variable/noto-sans-tamil";
 import "./globals.css";
 import { localeCookie, resolveLocale } from "@/i18n/config";
+import { DemoBanner } from "@/features/demo/banner";
 import { PwaRegistration } from "@/features/offline/register";
 
 export const metadata: Metadata = {
@@ -26,11 +27,13 @@ export default async function RootLayout({
   children: ReactNode;
 }) {
   const locale = resolveLocale((await cookies()).get(localeCookie)?.value);
+  const demo = process.env.LOADLENS_DEMO === "1";
   return (
     <html lang={locale} suppressHydrationWarning>
-      <body>
+      <body data-demo={demo ? "" : undefined}>
         <AppProviders>
           <LocaleProvider key={locale} initialLocale={locale}>
+            {demo && <DemoBanner />}
             <PwaRegistration />
             {children}
           </LocaleProvider>

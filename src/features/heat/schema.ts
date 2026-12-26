@@ -41,7 +41,7 @@ const timezone = z.string().refine((zone) => {
 });
 const forecast = requestSchema.extend({
   timezone,
-  provider: z.literal("Open-Meteo"),
+  provider: z.enum(["Open-Meteo", "Synthetic demo"]),
   age_seconds: z.number().int().nullable(),
   lead_seconds: z.number().int(),
   retry_at: timestamp.nullable(),
@@ -175,7 +175,10 @@ export function readHeat(preview: HeatPreview, locale: Locale): HeatForecast {
         ? "unavailable"
         : forecast.freshness,
     sourceState,
-    source: forecast.provider,
+    source:
+      forecast.provider === "Synthetic demo"
+        ? text("synthetic")
+        : forecast.provider,
     updatedAt: forecast.fetched_at,
     expiresAt: forecast.expires_at,
     selectedAt: forecast.session_at,

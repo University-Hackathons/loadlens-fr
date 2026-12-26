@@ -125,3 +125,14 @@ it("keeps valid alternate forecast hours when the selected hour is incomplete", 
   expect(view.hours[0].status).toBe("UNKNOWN");
   expect(view.alternatives[0].status).toBe("GO");
 });
+
+it("identifies simulated weather separately from live forecasts", () => {
+  const demo = structuredClone(body);
+  demo.assessment.forecast.provider = "Synthetic demo";
+  demo.assessment.recommendation = "UNKNOWN";
+  const preview = previewSchema.parse(demo);
+  expect(readHeat(preview, "en").source).toBe("Synthetic demo");
+  for (const locale of ["en", "si", "ta"] as const) {
+    expect(readHeat(preview, locale).source).not.toBe("Open-Meteo");
+  }
+});

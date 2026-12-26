@@ -1,5 +1,6 @@
 import type { Messages } from "./en";
 export const si: Messages = {
+  demoEnvironment: "ආදර්ශ පරිසරය · කෘත්‍රිම වාර්තා",
   languageError: "භාෂා මනාපය සුරැකීමට නොහැකි විය. නැවත උත්සාහ කරන්න.",
   durationMinutes: "මිනිත්තු {count, number}",
   greeting: "ආයුබෝවන්, {name}",

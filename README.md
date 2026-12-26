@@ -174,3 +174,7 @@ On a shared device, sign out before handing it to another person. Sign-out asks 
 For manual verification, open the production app, wait for the service worker to activate, disable connectivity, submit a session and a wellness check-in, then refresh. Restore connectivity and confirm the pending count drops and server history contains one entry per accepted UUID. Seed a competing wellness check-in to exercise conflict resolution. Test sign-out cancellation with a pending record and sign in with a different account.
 
 The live Playwright workflow uses isolated desktop and mobile athlete accounts. Set `OFFLINE_DESKTOP`, `OFFLINE_MOBILE`, `OFFLINE_SWITCH_DESKTOP`, `OFFLINE_SWITCH_MOBILE`, `OFFLINE_OTHER_DESKTOP` and `OFFLINE_OTHER_MOBILE` to encoded Supabase SSR test-session cookies; the first two athletes need an existing wellness check-in for today. Optional `OFFLINE_EXPIRED_DESKTOP` and `OFFLINE_EXPIRED_MOBILE` contain expired sessions for the corresponding switch athletes. Set `OFFLINE_LOGOUT_DESKTOP` and `OFFLINE_LOGOUT_MOBILE` to separate revocable test sessions for the sign-out checks. Run `LOADLENS_OFFLINE_E2E=1 pnpm exec playwright test offline-live.spec.ts` against the production build.
+
+## Demonstration
+
+Follow the [seeded demonstration guide](DEMO.md) to prepare a dedicated environment, verify the three role workspaces, and present the main workflows.

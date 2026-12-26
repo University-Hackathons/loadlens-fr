@@ -1,4 +1,5 @@
 export const en = {
+  demoEnvironment: "Demo environment · Synthetic records",
   languageError: "Couldn’t save the language preference. Try again.",
   durationMinutes: "{count, plural, one {# minute} other {# minutes}}",
   greeting: "Hello, {name}",

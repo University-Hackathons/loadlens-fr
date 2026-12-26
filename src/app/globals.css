@@ -300,3 +300,7 @@
     --border: #aaa;
   }
 }
+
+body[data-demo] {
+  --demo-banner-height: 2rem;
+}

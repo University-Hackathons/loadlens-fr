@@ -1,5 +1,6 @@
 import type { Messages } from "./en";
 export const ta: Messages = {
+  demoEnvironment: "விளக்கச் சூழல் · செயற்கைப் பதிவுகள்",
   languageError: "மொழி விருப்பத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
   durationMinutes: "{count, number} நிமிடங்கள்",
   greeting: "வணக்கம், {name}",
