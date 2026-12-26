@@ -34,6 +34,7 @@ export function MobileBottomNav({ role }: { role: Role }) {
             <li key={tab.href}>
               <Link
                 href={tab.href}
+                prefetch={false}
                 aria-current={active ? "page" : undefined}
                 className={cn(
                   "flex min-h-14 flex-col items-center justify-center gap-1 px-1 text-[11px] font-medium no-underline transition-colors",

@@ -28,7 +28,7 @@ test("athlete reviews analytics and confirms a rest day", async ({
   ]);
   await page.goto("/athlete");
   await page
-    .getByRole("link", { name: "Training load and recovery", exact: true })
+    .getByRole("link", { name: "View training analytics", exact: true })
     .click();
   await expect(
     page.getByRole("heading", { name: "Weekly training load" }),
@@ -72,6 +72,10 @@ test("athlete reviews analytics and confirms a rest day", async ({
   const wellness = page.getByLabel("Wellness metric");
   if (await wellness.locator("option[value=mood]").count())
     await wellness.selectOption("mood");
+  const restRows = chart
+    .getByRole("table")
+    .getByText("Confirmed rest", { exact: true });
+  const priorRestDays = await restRows.count();
   await page
     .getByRole("button", { name: "Record a rest day", exact: true })
     .click();
@@ -83,9 +87,7 @@ test("athlete reviews analytics and confirms a rest day", async ({
   await expect(
     page.getByText("Rest day recorded.", { exact: true }),
   ).toBeVisible();
-  await expect(
-    chart.getByRole("table").getByText("Confirmed rest", { exact: true }),
-  ).toBeVisible();
+  await expect(restRows).toHaveCount(priorRestDays + 1);
   const to = page.getByLabel("End date", { exact: true });
   const from = page.getByLabel("Start date", { exact: true });
   const current = await to.inputValue();

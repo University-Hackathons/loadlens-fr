@@ -11,8 +11,12 @@ test("athlete quickly logs, filters, edits and deletes training", async ({
   page,
   context,
   baseURL,
+  isMobile,
 }) => {
-  const fixture = process.env.TRAINING_TEST_SESSION;
+  const fixture =
+    process.env[
+      isMobile ? "TRAINING_SESSION_MOBILE" : "TRAINING_SESSION_DESKTOP"
+    ] ?? process.env.TRAINING_TEST_SESSION;
   if (fixture) {
     const project = new URL(process.env.SUPABASE_URL!).hostname.split(".")[0];
     await context.addCookies([
@@ -61,7 +65,9 @@ test("athlete quickly logs, filters, edits and deletes training", async ({
     (button as HTMLButtonElement).click();
     (button as HTMLButtonElement).click();
   });
-  await expect(page.getByRole("status")).toContainText("Session saved.");
+  await expect(
+    page.getByRole("status").filter({ hasText: "Session saved." }),
+  ).toBeVisible();
   expect(Date.now() - quickLogStarted).toBeLessThan(30_000);
   const entry = page.locator("li").filter({ hasText: note });
   await expect(entry).toHaveCount(1);
@@ -86,6 +92,8 @@ test("athlete quickly logs, filters, edits and deletes training", async ({
   await dialog
     .getByRole("button", { name: "Delete session", exact: true })
     .click();
-  await expect(page.getByRole("status")).toContainText("Session deleted.");
+  await expect(
+    page.getByRole("status").filter({ hasText: "Session deleted." }),
+  ).toBeVisible();
   await expect(entry).toHaveCount(0);
 });
