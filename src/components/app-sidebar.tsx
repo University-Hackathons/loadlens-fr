@@ -63,7 +63,11 @@ export function AppSidebar({ role }: { role: Role }) {
                   onClick={() => setOpenMobile(false)}
                   tooltip={copy[label]}
                   render={
-                    <Link href={href} className="flex items-center gap-2" />
+                    <Link
+                      href={href}
+                      prefetch={false}
+                      className="flex items-center gap-2"
+                    />
                   }
                 >
                   <Icon className="h-4 w-4 shrink-0" />
@@ -81,7 +85,11 @@ export function AppSidebar({ role }: { role: Role }) {
               size="lg"
               tooltip={copy.settings}
               render={
-                <Link href="/settings" onClick={() => setOpenMobile(false)} />
+                <Link
+                  href="/settings"
+                  prefetch={false}
+                  onClick={() => setOpenMobile(false)}
+                />
               }
             >
               <UserRound />

@@ -90,37 +90,42 @@ test("shows the real athlete dashboard with working daily actions", async ({
   }
 });
 
-test("retains daily navigation during loading and recovers after a request failure", async ({
-  page,
-}) => {
-  let release!: () => void;
-  const gate = new Promise<void>((resolve) => {
-    release = resolve;
-  });
-  let intercepted = false;
-  await page.route("**/athlete", async (route) => {
-    if (route.request().method() !== "POST" || intercepted) {
-      await route.continue();
-      return;
+test.describe("dashboard failures", () => {
+  test.use({ serviceWorkers: "block" });
+  test("retains daily navigation during loading and recovers after a request failure", async ({
+    page,
+  }) => {
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route("**/athlete", async (route) => {
+      if (
+        route.request().method() !== "POST" ||
+        !route.request().headers()["next-action"]
+      ) {
+        await route.continue();
+        return;
+      }
+      await gate;
+      await route.abort("failed");
+    });
+    try {
+      await page.goto("/athlete");
+      await expect(page.getByRole("status", { name: "Loading" })).toBeVisible();
+      await expect(
+        page.getByRole("link", { name: "Log training" }),
+      ).toBeEnabled();
+    } finally {
+      release();
     }
-    intercepted = true;
-    await gate;
-    await route.abort("failed");
-  });
-  try {
-    await page.goto("/athlete");
-    await expect(page.getByRole("status", { name: "Loading" })).toBeVisible();
+    await expect(page.locator("p[role=alert]")).toContainText(
+      "Couldn’t load your dashboard.",
+    );
+    await page.unroute("**/athlete");
+    await page.getByRole("button", { name: "Try again", exact: true }).click();
     await expect(
-      page.getByRole("link", { name: "Log training" }),
-    ).toBeEnabled();
-  } finally {
-    release();
-  }
-  await expect(page.locator("p[role=alert]")).toContainText(
-    "Couldn’t load your dashboard.",
-  );
-  await page.getByRole("button", { name: "Try again", exact: true }).click();
-  await expect(
-    page.getByRole("heading", { name: "Weekly training load" }),
-  ).toBeVisible();
+      page.getByRole("heading", { name: "Weekly training load" }),
+    ).toBeVisible();
+  });
 });

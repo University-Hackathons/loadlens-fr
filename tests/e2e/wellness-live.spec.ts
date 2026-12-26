@@ -36,9 +36,7 @@ test("athlete completes and updates today’s wellness check-in", async ({
     await expect(page).toHaveURL(/\/athlete$/);
   }
   await page.goto("/athlete");
-  await page
-    .getByRole("link", { name: "Daily wellness check-in", exact: true })
-    .click();
+  await page.getByRole("link", { name: "Check in now", exact: true }).click();
   const status = page.getByTestId("wellness-status");
   await expect(status).toHaveText("Not completed today");
   const save = page.getByRole("button", { name: "Save check-in", exact: true });

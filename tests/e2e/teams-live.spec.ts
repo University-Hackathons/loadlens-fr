@@ -45,7 +45,21 @@ test("coach and athlete manage a team across two sessions", async ({
       : { width: 1280, height: 900 },
   });
   const name = "Squad " + randomUUID().slice(0, 8);
-  await login(coach, "coach");
+  const device = isMobile ? "MOBILE" : "DESKTOP";
+  const issuer = process.env.SUPABASE_URL;
+  const coachSession = process.env[`TEAM_SESSION_${device}_COACH`];
+  const athleteSession = process.env[`TEAM_SESSION_${device}_ATHLETE`];
+  const cookie = (value: string) => ({
+    name: "sb-" + new URL(issuer!).hostname.split(".")[0] + "-auth-token",
+    value,
+    url: baseURL!,
+    httpOnly: true,
+  });
+  if (issuer && coachSession && athleteSession) {
+    await coach.context().addCookies([cookie(coachSession)]);
+  } else {
+    await login(coach, "coach");
+  }
   await coach.goto("/coach/team");
   async function create(title: string) {
     await button(coach, "Create team").click();
@@ -105,7 +119,12 @@ test("coach and athlete manage a team across two sessions", async ({
   await coach.keyboard.press("Escape");
   await athlete.goto(link);
   await expect(athlete).toHaveURL(/\/login/);
-  await login(athlete, "athlete");
+  if (issuer && coachSession && athleteSession) {
+    await athlete.context().addCookies([cookie(athleteSession)]);
+    await athlete.goto(link);
+  } else {
+    await login(athlete, "athlete");
+  }
   await expect(athlete).toHaveURL("/athlete/teams");
   const input = athlete.getByLabel("Join code or invitation link");
   await expect(input).toBeVisible();

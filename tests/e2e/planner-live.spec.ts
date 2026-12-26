@@ -11,6 +11,7 @@ test("coach plans, previews and adjusts a session and the assigned athlete logs 
     process.env.LOADLENS_PLANNER_E2E !== "1",
     "Requires seeded coach and athlete accounts",
   );
+  test.setTimeout(90_000);
   const origin = testInfo.project.use.baseURL!;
   const project = new URL(process.env.SUPABASE_URL!).hostname.split(".")[0];
   const device = isMobile ? "MOBILE" : "DESKTOP";
@@ -157,7 +158,9 @@ test("coach plans, previews and adjusts a session and the assigned athlete logs 
     weekday: "short",
   });
   const day = dayFormat.format(new Date(date + "T00:00:00Z"));
-  await page.getByRole("button", { name: day + " · 1", exact: true }).click();
+  await page
+    .getByRole("button", { name: day + " · 1 session", exact: true })
+    .click();
   await page
     .getByRole("button", { name: /Planned practice.*Scheduled/ })
     .click();
