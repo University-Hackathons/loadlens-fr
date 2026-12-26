@@ -1,5 +1,6 @@
 import type { Messages } from "./en";
 export const si: Messages = {
+  demoEnvironment: "ආදර්ශ පරිසරය · කෘත්‍රිම වාර්තා",
   languageError: "භාෂා මනාපය සුරැකීමට නොහැකි විය. නැවත උත්සාහ කරන්න.",
   durationMinutes: "මිනිත්තු {count, number}",
   greeting: "ආයුබෝවන්, {name}",
@@ -8,6 +9,11 @@ export const si: Messages = {
     "සෞඛ්‍ය හා ආරක්ෂාව පිළිබඳ සිංහල සහ දෙමළ පරිවර්තන ස්වදේශීය භාෂා කථිකයන් සහ විෂය විශේෂඥයන් විසින් තවම සමාලෝචනය කිරීමට නියමිතයි.",
   pageUnavailable: "පිටුව ලබාගත නොහැක",
   prepareOffline: "නොබැඳි සටහන් සූදානම් කිරීමට නැවත සම්බන්ධ වන්න.",
+  adminCoaches: "පුහුණුකරු අනුමැති",
+  adminInstitutions: "ආයතන",
+  adminLimits: "කණ්ඩායම් සීමා",
+  adminAudit: "විගණන සටහන්",
+  adminPrivacy: "පෞද්ගලිකත්ව ඉල්ලීම්",
   language: "භාෂාව",
   toggleTheme: "තේමාව වෙනස් කරන්න",
   openMenu: "මෙනුව විවෘත කරන්න",

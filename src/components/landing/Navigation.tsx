@@ -75,9 +75,9 @@ export const Navigation = ({
           duration: 0.5,
           ease: "easeInOut",
         }}
-        className="pointer-events-none fixed top-0 right-0 left-0 z-40 h-6 justify-center bg-gradient-to-b from-background to-transparent"
+        className="pointer-events-none fixed top-[var(--demo-banner-height,0px)] right-0 left-0 z-40 h-6 justify-center bg-gradient-to-b from-background to-transparent"
       />
-      <header className="pointer-events-none fixed top-0 right-0 left-0 z-40 flex w-full justify-center px-0 py-4">
+      <header className="pointer-events-none fixed top-[var(--demo-banner-height,0px)] right-0 left-0 z-40 flex w-full justify-center px-0 py-4">
         <motion.nav
           layout
           initial={{

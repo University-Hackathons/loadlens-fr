@@ -1,5 +1,6 @@
 import type { Messages } from "./en";
 export const ta: Messages = {
+  demoEnvironment: "விளக்கச் சூழல் · செயற்கைப் பதிவுகள்",
   languageError: "மொழி விருப்பத்தைச் சேமிக்க முடியவில்லை. மீண்டும் முயலவும்.",
   durationMinutes: "{count, number} நிமிடங்கள்",
   greeting: "வணக்கம், {name}",
@@ -8,6 +9,11 @@ export const ta: Messages = {
     "பாதுகாப்பு மற்றும் உடல்நலம் குறித்த சிங்கள, தமிழ் மொழிபெயர்ப்புகள் தாய்மொழிப் பேச்சாளர்கள் மற்றும் துறை நிபுணர்களின் மதிப்பாய்வுக்காகக் காத்திருக்கின்றன.",
   pageUnavailable: "பக்கம் கிடைக்கவில்லை",
   prepareOffline: "இணைப்பில்லா பதிவைத் தயாரிக்க மீண்டும் இணையத்துடன் இணையவும்.",
+  adminCoaches: "பயிற்சியாளர் ஒப்புதல்கள்",
+  adminInstitutions: "நிறுவனங்கள்",
+  adminLimits: "அணி வரம்புகள்",
+  adminAudit: "தணிக்கைப் பதிவு",
+  adminPrivacy: "தனியுரிமைக் கோரிக்கைகள்",
   language: "மொழி",
   toggleTheme: "தோற்றத்தை மாற்று",
   openMenu: "பட்டியலைத் திற",

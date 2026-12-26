@@ -2,6 +2,7 @@ import { createTranslator } from "next-intl";
 import { describe, expect, it } from "vitest";
 import { dictionaries, type MessageRow } from "./messages";
 import { localeTags, locales, resolveLocale } from "./config";
+import { messages as admin } from "@/features/admin/copy";
 import { messages as analytics } from "@/features/analytics/copy";
 import { messages as athlete } from "@/features/athlete-dashboard/copy";
 import { messages as coach } from "@/features/coach-risk/copy";
@@ -20,6 +21,7 @@ import { messages as wellness } from "@/features/wellness/copy";
 
 const features = {
   analytics,
+  admin,
   athlete,
   coach,
   heat,

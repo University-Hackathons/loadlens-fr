@@ -17,7 +17,7 @@ export type WeatherHour = {
 
 export type SelectedForecast = HeatPlan & {
   timezone: string;
-  provider: "Open-Meteo";
+  provider: "Open-Meteo" | "Synthetic demo";
   fetched_at: string | null;
   expires_at: string | null;
   age_seconds: number | null;

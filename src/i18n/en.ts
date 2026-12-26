@@ -1,4 +1,5 @@
 export const en = {
+  demoEnvironment: "Demo environment · Synthetic records",
   languageError: "Couldn’t save the language preference. Try again.",
   durationMinutes: "{count, plural, one {# minute} other {# minutes}}",
   greeting: "Hello, {name}",
@@ -7,6 +8,11 @@ export const en = {
     "Sinhala and Tamil translations of safety and health information are pending review by native speakers and subject specialists.",
   pageUnavailable: "Page unavailable",
   prepareOffline: "Reconnect to prepare offline logging.",
+  adminCoaches: "Coach approvals",
+  adminInstitutions: "Institutions",
+  adminLimits: "Team limits",
+  adminAudit: "Audit log",
+  adminPrivacy: "Privacy requests",
   language: "Language",
   toggleTheme: "Toggle theme",
   openMenu: "Open menu",

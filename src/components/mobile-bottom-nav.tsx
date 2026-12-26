@@ -11,7 +11,7 @@ export function MobileBottomNav({ role }: { role: Role }) {
   const { copy } = useLocale();
   const pathname = usePathname();
   const tabs: NavItem[] = [
-    ...navigation[role],
+    ...(role === "admin" ? navigation.admin.slice(0, 3) : navigation[role]),
     { href: "/settings", label: "settings", icon: UserRound },
   ];
   return (
