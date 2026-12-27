@@ -3,6 +3,7 @@ import { useEffect, useSyncExternalStore } from "react";
 import { Button } from "@/components/ui/button";
 import { useLocale } from "@/i18n/locale";
 import { offlineCopy } from "./copy";
+import { workerOptions, workerPath } from "./worker";
 
 type InstallEvent = Event & {
   prompt: () => Promise<void>;
@@ -37,18 +38,23 @@ export function PwaRegistration() {
   useEffect(() => {
     if (!("serviceWorker" in navigator) || !window.isSecureContext) return;
     let cancelled = false;
-    const register = async () => {
+    const register = async (checkingForUpdate = false) => {
       const existing = await navigator.serviceWorker.getRegistration("/");
       const worker =
         existing?.active ?? existing?.waiting ?? existing?.installing;
-      if (worker && new URL(worker.scriptURL).pathname !== "/sw.js") return;
-      await navigator.serviceWorker.register("/sw.js", { scope: "/" });
+      if (worker && new URL(worker.scriptURL).pathname !== workerPath) return;
+      const registration = await navigator.serviceWorker.register(
+        workerPath,
+        workerOptions,
+      );
+      if (checkingForUpdate && registration.active)
+        await registration.update().catch(() => undefined);
       const ready = await navigator.serviceWorker.ready;
       if (!cancelled && navigator.onLine)
         ready.active?.postMessage({ type: "refresh-offline-shell" });
     };
     void register().catch(() => undefined);
-    const online = () => void register().catch(() => undefined);
+    const online = () => void register(true).catch(() => undefined);
     window.addEventListener("online", online);
     return () => {
       cancelled = true;

@@ -1,3 +1,4 @@
+import { workerPath, workerOptions } from "@/features/offline/worker";
 import { firebaseConfig } from "./config";
 import type { PushState } from "./model";
 
@@ -31,7 +32,7 @@ async function messaging() {
 function sharedWorker(registration: ServiceWorkerRegistration) {
   const worker =
     registration.active ?? registration.waiting ?? registration.installing;
-  return worker && new URL(worker.scriptURL).pathname === "/sw.js";
+  return worker && new URL(worker.scriptURL).pathname === workerPath;
 }
 
 export async function enableBrowserPush(): Promise<{
@@ -58,7 +59,7 @@ export async function refreshBrowserPush(): Promise<{
     throw new Error("Conflicting service worker");
   const registration =
     existing ??
-    (await navigator.serviceWorker.register("/sw.js", { scope: "/" }));
+    (await navigator.serviceWorker.register(workerPath, workerOptions));
   const ready = await Promise.race([
     navigator.serviceWorker.ready,
     new Promise<never>((_, reject) =>

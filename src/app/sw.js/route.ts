@@ -10,10 +10,13 @@ export function GET() {
       messages.prepareOffline,
     ]),
   );
+  const release =
+    process.env.VERCEL_DEPLOYMENT_ID ?? process.env.VERCEL_URL ?? "local";
   const script = `
+const RELEASE = ${JSON.stringify(release)};
 const offlineMessage = ${JSON.stringify(offlineMessage)};
 const SHELL_CACHE = "loadlens-shell-v1";
-const STATIC_CACHE = "loadlens-static-v1";
+const STATIC_CACHE = RELEASE === "local" ? "loadlens-static-v1" : "loadlens-static-v1-" + RELEASE;
 const SHELL = "/offline";
 const publicAssets = ["/manifest.webmanifest","/icons/icon-192.png","/icons/icon-512.png","/icons/maskable-512.png"];
 const isStatic = url => url.origin === self.location.origin && url.pathname.startsWith("/_next/static/");

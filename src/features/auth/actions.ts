@@ -1,5 +1,6 @@
 "use server";
 
+import { authRedirect } from "@/lib/deployment";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
@@ -86,6 +87,7 @@ export async function submit(mode: Mode, raw: unknown, returnTo?: unknown) {
         email,
         password,
         options: {
+          emailRedirectTo: authRedirect("/auth/callback"),
           data: { display_name: firstName + " " + lastName, choice, language },
         },
       });
@@ -95,13 +97,19 @@ export async function submit(mode: Mode, raw: unknown, returnTo?: unknown) {
     }
     case "resend": {
       const { email } = forms.resend.parse(raw);
-      const { error } = await auth.resend({ type: "signup", email });
+      const { error } = await auth.resend({
+        type: "signup",
+        email,
+        options: { emailRedirectTo: authRedirect("/auth/callback") },
+      });
       if (error && (!error.status || error.status >= 429)) return "service";
       redirect("/verify");
     }
     case "forgot": {
       const { email } = forms.forgot.parse(raw);
-      const { error } = await auth.resetPasswordForEmail(email);
+      const { error } = await auth.resetPasswordForEmail(email, {
+        redirectTo: authRedirect("/reset-password"),
+      });
       if (error && (!error.status || error.status >= 429)) return "service";
       redirect("/reset-password");
     }

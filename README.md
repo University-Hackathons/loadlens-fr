@@ -2,6 +2,8 @@
 
 Next.js App Router with strict TypeScript, Tailwind CSS v4, shadcn/ui and pnpm. Public pages run independently. Accounts and workspaces use Supabase Auth and FastAPI.
 
+For production setup, see the [Vercel deployment guide](VERCEL.md).
+
 ## Local development
 
 Use Node.js 24 and pnpm 11.25.0 (pinned in `package.json`). If pnpm is missing and Corepack is available, run `corepack enable pnpm`.

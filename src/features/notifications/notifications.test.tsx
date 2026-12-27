@@ -245,7 +245,10 @@ it("registers Firebase on the shared root worker only after explicit permission 
     token: "valid-test-token",
   });
   expect(requestPermission).toHaveBeenCalledOnce();
-  expect(register).toHaveBeenCalledWith("/sw.js", { scope: "/" });
+  expect(register).toHaveBeenCalledWith("/sw.js", {
+    scope: "/",
+    updateViaCache: "none",
+  });
   expect(firebase.getToken).toHaveBeenCalledWith(undefined, {
     vapidKey: "test",
     serviceWorkerRegistration: registration,
