@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { productionSite } from "@/lib/deployment";
 import { cookies } from "next/headers";
 import type { ReactNode } from "react";
 import { LocaleProvider } from "@/i18n/locale";
@@ -12,9 +13,16 @@ import { PwaRegistration } from "@/features/offline/register";
 
 export const metadata: Metadata = {
   title: "LoadLens",
+  metadataBase: productionSite(),
+  description:
+    "Log training and recovery, review team readiness, and plan sessions with LoadLens.",
+  robots: { index: false, follow: false },
   manifest: "/manifest.webmanifest",
   appleWebApp: { capable: true, title: "LoadLens" },
-  icons: { apple: "/icons/icon-192.png" },
+  icons: {
+    icon: { url: "/icon.svg", type: "image/svg+xml" },
+    apple: "/icons/icon-192.png",
+  },
 };
 export const viewport: Viewport = {
   viewportFit: "cover",
